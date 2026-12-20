@@ -11,7 +11,7 @@ This folder is a complete website. There is nothing to build. Every file goes in
 | og-image.png | Picture shown when the link is shared on LinkedIn, WhatsApp and Facebook |
 | robots.txt, sitemap.xml | Tell Google it may read the site |
 
-The address `https://tallyleaf.com` is written into index.html, robots.txt and sitemap.xml. If you end up with a different address, ask Claude to swap it in.
+The address `https://tallyleaf.onrender.com` is written into index.html, robots.txt and sitemap.xml. If you later buy your own domain, ask Claude to swap it in.
 
 ## 1. Host it free on Render (from your iPhone)
 

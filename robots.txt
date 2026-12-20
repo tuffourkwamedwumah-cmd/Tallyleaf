@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://tallyleaf.com/sitemap.xml
+Sitemap: https://tallyleaf.onrender.com/sitemap.xml

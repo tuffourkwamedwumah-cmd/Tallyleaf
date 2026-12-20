@@ -8,13 +8,13 @@ You add what you spend and what you receive, set a monthly limit for things like
 
 I built it on my iPhone with Claude, and I would love your feedback.
 
-Try it: https://tallyleaf.com
+Try it: https://tallyleaf.onrender.com
 
 #personalfinance #budgeting #Ghana #buildinpublic
 
 ## WhatsApp status or message
 
-Money disappears too fast? I made a free app to track it. Add what you spend, set limits for food, transport and bills, and see what is left each month. Works in any currency and it is private to you. Try Tallyleaf: https://tallyleaf.com
+Money disappears too fast? I made a free app to track it. Add what you spend, set limits for food, transport and bills, and see what is left each month. Works in any currency and it is private to you. Try Tallyleaf: https://tallyleaf.onrender.com
 
 ## Short bio (LinkedIn page and social profiles)
 
