@@ -252,6 +252,73 @@
   .about { font-size: 12px; color: var(--muted); margin: 8px 0 0; }
   .about p { margin: 0; }
   .about p + p { margin-top: 4px; }
+
+  /* Stage 1 additions: plan tabs, tiles, goals, bills, reports, health, invest, currency */
+  a { color: var(--brand); }
+  .tagline { margin: -6px 0 0; font-size: 13px; color: var(--muted); font-weight: 500; }
+  .back { color: var(--brand); font-weight: 600; text-decoration: none; font-size: 15px; align-self: flex-start; min-height: 32px; display: inline-flex; align-items: center; }
+  .seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; background: var(--field); padding: 4px; border-radius: 12px; border: 1px solid var(--line); }
+  .seg a, .seg .segb { min-height: 42px; display: flex; align-items: center; justify-content: center; border: 0; border-radius: 9px; background: transparent; font-weight: 600; cursor: pointer; color: var(--muted); text-decoration: none; font-size: 14px; }
+  .seg a[aria-current="page"], .seg .segb[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+  .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .tile { display: flex; flex-direction: column; gap: 4px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px; text-decoration: none; color: var(--ink); min-width: 0; }
+  .tile .tv { font-family: var(--font-display); font-weight: 700; font-size: 19px; overflow-wrap: anywhere; }
+  .tile .ts, .ts { font-size: 12px; color: var(--muted); }
+  .tile.health { flex-direction: row; align-items: center; justify-content: space-between; gap: 8px; }
+  .tile.health svg { flex: none; color: var(--ink); }
+  .gain { color: var(--in); }
+  .primary-s { background: var(--brand); border-color: var(--brand); color: var(--on-brand); min-height: 36px; padding: 0 14px; }
+  .nomargin { margin: 0 !important; }
+  .dchart { display: grid; gap: 2px; height: 96px; align-items: end; margin-top: 4px; }
+  .dcol { display: flex; align-items: flex-end; height: 100%; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 3px; min-width: 0; }
+  .dcol.sel { background: var(--field); }
+  .db { display: block; width: 100%; background: var(--out); opacity: 0.75; border-radius: 2px 2px 0 0; }
+  .db.now { opacity: 1; }
+  .dticks { display: flex; justify-content: space-between; font-size: 10px; color: var(--muted); margin-top: 4px; }
+  .detail { margin-bottom: 12px; }
+  .goal { display: flex; flex-direction: column; gap: 12px; }
+  .goal-main { display: block; width: 100%; text-align: left; background: none; border: 0; padding: 0; cursor: pointer; }
+  .track.big { height: 10px; border-radius: 5px; margin: 4px 0; }
+  .cfill.done { background: var(--gold); }
+  .facts.f2 { grid-template-columns: 1fr 1fr; row-gap: 14px; }
+  .facts.f2 .v { font-size: 16px; }
+  a.brow.link { text-decoration: none; color: inherit; }
+  .billwrap { display: flex; flex-direction: column; gap: 6px; padding-bottom: 10px; border-bottom: 1px solid var(--line); margin-bottom: 4px; }
+  .billwrap:last-child { border-bottom: 0; margin-bottom: 0; }
+  .billwrap .row { border-bottom: 0; }
+  .billwrap .btn { align-self: flex-start; }
+  .bill-right { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+  .pill { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--field); color: var(--muted); border: 1px solid var(--line); white-space: nowrap; }
+  .pill.overdue { color: var(--out); border-color: var(--out); }
+  .pill.soon { color: var(--gold); border-color: var(--gold); }
+  .pill.paid { color: var(--in); border-color: var(--in); }
+  .hero-h { display: flex; align-items: center; gap: 16px; }
+  .hero-h > div { min-width: 0; }
+  .hl { font-family: var(--font-display); font-size: 24px; font-weight: 700; margin: 2px 0 6px; }
+  .tip { margin: 6px 0 0; font-size: 13px; color: var(--ink); background: var(--field); border-radius: 8px; padding: 8px 10px; }
+  .plain { font-family: var(--font-display); font-weight: 500; font-size: 16px; margin: 0; }
+  .alloc { display: flex; height: 10px; border-radius: 5px; overflow: hidden; background: var(--line); margin: 6px 0 10px; }
+  .alloc span { display: block; height: 100%; }
+  .a0 { background: var(--brand); } .a1 { background: var(--gold); } .a2 { background: #4A7BD0; } .a3 { background: #B05AA8; } .a4 { background: #2AA6A6; } .a5 { background: #8B8F94; }
+  .legend.wrap { flex-wrap: wrap; gap: 6px 14px; margin-top: 0; }
+  .legend i.a0, .legend i.a1, .legend i.a2, .legend i.a3, .legend i.a4, .legend i.a5 { display: inline-block; }
+  .kv { display: grid; grid-template-columns: 1fr 1.2fr 1.2fr; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 14px; align-items: center; }
+  .kv:last-child { border-bottom: 0; }
+  .kv.head { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+  .kv.head3 { grid-template-columns: 1fr 60px 70px; }
+  .kv span { min-width: 0; overflow-wrap: anywhere; }
+  .conv-out { font-family: var(--font-display); font-size: 22px; font-weight: 700; margin: 0 !important; overflow-wrap: anywhere; }
+  .chev { color: var(--muted); font-size: 22px; }
+  a.row { text-decoration: none; color: inherit; }
+  .check { display: flex; align-items: center; gap: 10px; font-size: 14px; }
+  .check input { width: 22px; height: 22px; min-height: 0; flex: none; }
+  .receipt { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+  .rimg { max-height: 220px; border-radius: 10px; border: 1px solid var(--line); }
+  .file { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; }
+  label.btn { display: inline-flex; align-items: center; cursor: pointer; }
+  .tag { text-align: center; font-family: var(--font-display); font-weight: 500; }
+  .tabs-in { grid-template-columns: 1fr 1fr 68px 1fr 1fr; }
+
 </style>
 </head>
 <body>
@@ -267,12 +334,13 @@
       </svg>
       <h1 id="pagetitle">Tallyleaf</h1>
     </div>
-    <a class="iconbtn" href="#more" aria-label="Settings">
+    <a class="iconbtn" href="#settings" aria-label="Settings">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg>
     </a>
   </header>
+  <p class="tagline" id="tagline">Your Money. Your Future. One Platform.</p>
   <main id="view"><noscript>Tallyleaf needs JavaScript turned on to work.</noscript></main>
-  <footer class="about"><p><strong>Tallyleaf</strong> is a free money planner and budget tracker. Add what you spend and receive, set monthly limits and see where your money goes, in any currency. Your entries stay on your own phone.</p><p>Made by Kwame Tuffour.</p></footer>
+  <footer class="about"><p><strong>Tallyleaf</strong> is a free money planner and budget tracker. Track what you spend and receive, set budgets and savings goals, keep bills on time and see your financial health, in any currency. Your entries stay on your own phone.</p><p>Made by Kwame Tuffour.</p></footer>
 </div>
 
 <nav class="tabs" aria-label="Main">
@@ -286,13 +354,13 @@
       <span>Activity</span>
     </a>
     <button class="fab" id="fab" type="button" aria-label="Add entry">+</button>
-    <a href="#budgets" data-route="budgets">
+    <a href="#plan" data-route="plan">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v9h9"/></svg>
-      <span>Budgets</span>
+      <span>Plan</span>
     </a>
-    <a href="#insights" data-route="insights">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V10M12 21V4M19 21v-7"/></svg>
-      <span>Insights</span>
+    <a href="#more" data-route="more">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/></svg>
+      <span>More</span>
     </a>
   </div>
 </nav>
@@ -312,6 +380,7 @@
 <script>
 (function () {
   var KEY = 'money-planner-v1';
+  var RATES_KEY = 'tallyleaf-rates-v1';
   var CATS = {
     out: ['Food', 'Transport', 'Data & airtime', 'Bills', 'Family', 'Savings', 'Shopping', 'Health', 'Other'],
     'in': ['Salary', 'Business', 'Mobile money', 'Gift', 'Other']
@@ -319,16 +388,46 @@
   var CURRENCIES = ['GHS', 'NGN', 'KES', 'ZAR', 'UGX', 'TZS', 'XOF', 'XAF', 'EGP', 'MAD', 'ETB',
     'USD', 'CAD', 'EUR', 'GBP', 'CHF', 'AUD', 'NZD', 'INR', 'PKR', 'BDT', 'LKR', 'CNY', 'JPY', 'KRW',
     'PHP', 'IDR', 'MYR', 'SGD', 'THB', 'VND', 'AED', 'SAR', 'TRY', 'BRL', 'MXN', 'ARS', 'COP', 'CLP', 'PEN', 'JMD', 'TTD'];
+  var FEATURED = ['GHS', 'USD', 'GBP', 'EUR', 'NGN'];
   var SYM2CODE = { 'GH\u20B5': 'GHS', '\u20A6': 'NGN', 'KSh': 'KES', '$': 'USD', '\u20AC': 'EUR', '\u00A3': 'GBP', 'R': 'ZAR' };
   var EX_BUDGETS = { 'Food': 120, 'Transport': 15, 'Data & airtime': 30, 'Bills': 150, 'Family': 150 };
-  var ROUTES = ['home', 'activity', 'budgets', 'insights', 'more'];
-  var TITLES = { home: 'Tallyleaf', activity: 'Activity', budgets: 'Budgets', insights: 'Insights', more: 'Settings' };
+  var GOAL_TYPES = ['Emergency savings', 'Car', 'House', 'Business', 'Education', 'Travel', 'Other'];
+  var BILL_TYPES = ['Electricity', 'Water', 'Internet', 'Rent', 'School fees', 'Loan repayment', 'Other'];
+  var BILL_CAT = { 'Electricity': 'Bills', 'Water': 'Bills', 'Internet': 'Data & airtime', 'Rent': 'Bills', 'School fees': 'Family', 'Loan repayment': 'Other', 'Other': 'Bills' };
+  var REPEATS = [['once', 'One time'], ['weekly', 'Every week'], ['monthly', 'Every month'], ['yearly', 'Every year']];
+  var ASSET_CLASSES = ['US stock', 'Ghana stock', 'ETF', 'REIT', 'Gold', 'Bond', 'Other'];
+  var ROUTES = ['home', 'activity', 'plan', 'budgets', 'goals', 'bills', 'insights', 'reports', 'health', 'invest', 'currency', 'plans', 'more', 'settings'];
+  var TITLES = { home: 'Tallyleaf', activity: 'Activity', plan: 'Plan', budgets: 'Plan', goals: 'Plan', bills: 'Plan', insights: 'Insights',
+    reports: 'Reports', health: 'Financial health', invest: 'Investments', currency: 'Currency', plans: 'Plans', more: 'More', settings: 'Settings' };
+  var TAB_OF = { home: 'home', activity: 'activity', plan: 'plan', budgets: 'plan', goals: 'plan', bills: 'plan' };
+  var BACK = { insights: 1, reports: 1, health: 1, invest: 1, currency: 1, plans: 1, settings: 1 };
+  var SMART = {
+    out: [
+      ['Food', 'market food rice waakye kenkey banku fufu lunch dinner breakfast restaurant chicken fish bread tomato onion grocer supermarket meal snack drink water sachet'],
+      ['Transport', 'trotro taxi uber bolt fuel petrol diesel bus fare transport ride yango'],
+      ['Data & airtime', 'data airtime bundle mtn vodafone telecel airteltigo wifi recharge'],
+      ['Bills', 'electricity ecg light rent water dstv gotv startimes internet bill utility'],
+      ['Health', 'pharmacy hospital clinic medicine drug doctor dentist health nhis'],
+      ['Shopping', 'shop clothes shoes mall dress phone shopping'],
+      ['Family', 'mum mom dad sister brother family school fees remittance church'],
+      ['Savings', 'susu save savings invest']
+    ],
+    'in': [
+      ['Salary', 'salary wage wages pay payday paycheck'],
+      ['Business', 'business sales sale customer profit shop income'],
+      ['Mobile money', 'momo mobile money transfer received'],
+      ['Gift', 'gift present bonus allowance']
+    ]
+  };
 
-  var state = { cur: 'GHS', entries: [], budgets: {}, ex: true };
+  var state = { cur: 'GHS', entries: [], budgets: {}, goals: [], bills: [], holds: [], ex: true };
+  var rates = null, rateStatus = '';
   var route = 'home';
   var filter = 'all';
   var storageOk = true;
   var tt, opener = null, lastDeleted = null;
+  var chartDay = null, invTab = 'portfolio', repMode = 'week', repDate = '';
+  var convState = { amt: '100', from: '', to: '' };
 
   function $(id) { return document.getElementById(id); }
   function h(tag, props) {
@@ -351,12 +450,33 @@
     if (Array.isArray(c)) { c.forEach(function (x) { add(e, x); }); return; }
     e.append(c.nodeType ? c : document.createTextNode(String(c)));
   }
+  function svg(tag, attrs) {
+    var e = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    Object.keys(attrs || {}).forEach(function (k) { e.setAttribute(k, attrs[k]); });
+    for (var i = 2; i < arguments.length; i++) { if (arguments[i]) e.append(arguments[i]); }
+    return e;
+  }
   function pad(n) { return String(n).padStart(2, '0'); }
   function ymd(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
   function today() { return ymd(new Date()); }
   function thisMonth() { return today().slice(0, 7); }
   function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
   function round2(x) { return Math.round(x * 100) / 100; }
+  function str(v, n) { return typeof v === 'string' ? v.slice(0, n) : ''; }
+  function num(v) { v = Number(v); return isFinite(v) ? v : 0; }
+  function okDate(s) { return typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s); }
+  function parseYmd(s) { var p = s.split('-'); return new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2])); }
+  function daysBetween(a, b) { return Math.round((parseYmd(b) - parseYmd(a)) / 86400000); }
+  function addDays(s, n) { var d = parseYmd(s); d.setDate(d.getDate() + n); return ymd(d); }
+  function addRepeat(s, rep) {
+    var d = parseYmd(s), day = d.getDate(), last;
+    if (rep === 'weekly') { d.setDate(day + 7); }
+    else if (rep === 'monthly') { d.setDate(1); d.setMonth(d.getMonth() + 1); last = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate(); d.setDate(Math.min(day, last)); }
+    else if (rep === 'yearly') { d.setDate(1); d.setFullYear(d.getFullYear() + 1); last = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate(); d.setDate(Math.min(day, last)); }
+    return ymd(d);
+  }
+  function shortDate(s) { return parseYmd(s).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); }
+  function weekStart(s) { var d = parseYmd(s), k = (d.getDay() + 6) % 7; d.setDate(d.getDate() - k); return ymd(d); }
   var viewMonth = thisMonth();
 
   function addMonths(key, d) {
@@ -376,18 +496,20 @@
   }
 
   var fmts = {};
-  function money(n) {
-    var f = fmts[state.cur];
+  function fmtFor(cur) {
+    var f = fmts[cur];
     if (!f) {
-      try { f = new Intl.NumberFormat('en', { style: 'currency', currency: state.cur, currencyDisplay: 'narrowSymbol' }); }
+      try { f = new Intl.NumberFormat('en', { style: 'currency', currency: cur, currencyDisplay: 'narrowSymbol' }); }
       catch (e) {
-        try { f = new Intl.NumberFormat('en', { style: 'currency', currency: state.cur }); }
+        try { f = new Intl.NumberFormat('en', { style: 'currency', currency: cur }); }
         catch (e2) { f = new Intl.NumberFormat('en', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
       }
-      fmts[state.cur] = f;
+      fmts[cur] = f;
     }
-    return f.format(Math.abs(n));
+    return f;
   }
+  function money(n) { return fmtFor(state.cur).format(Math.abs(n)); }
+  function moneyIn(n, cur) { return fmtFor(cur).format(n); }
   function signed(n) { return (n < 0 ? '\u2212' : '') + money(n); }
   var dn = null;
   try { dn = new Intl.DisplayNames(['en'], { type: 'currency' }); } catch (e) {}
@@ -403,8 +525,10 @@
       isFinite(e.amt) && e.amt > 0 && typeof e.cat === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(e.date || '');
   }
   function cleanEntry(e) {
-    return { id: e.id, t: e.t, amt: round2(Number(e.amt)), cat: String(e.cat).slice(0, 40),
+    var o = { id: e.id, t: e.t, amt: round2(Number(e.amt)), cat: String(e.cat).slice(0, 40),
       note: typeof e.note === 'string' ? e.note.slice(0, 80) : '', date: e.date, ts: Number(e.ts) || 0 };
+    if (typeof e.rid === 'string' && e.rid) o.rid = e.rid.slice(0, 40);
+    return o;
   }
   function cleanBudgets(b) {
     var out = {};
@@ -415,6 +539,38 @@
       });
     }
     return out;
+  }
+  function cleanGoal(g) {
+    if (!g || typeof g.id !== 'string') return null;
+    var t = num(g.target);
+    if (!(t > 0)) return null;
+    return { id: g.id.slice(0, 40), name: str(g.name, 40) || 'Savings goal', type: GOAL_TYPES.indexOf(g.type) !== -1 ? g.type : 'Other',
+      target: round2(t), saved: round2(Math.max(0, num(g.saved))), deadline: okDate(g.deadline) ? g.deadline : '',
+      created: okDate(g.created) ? g.created : today(),
+      contribs: (Array.isArray(g.contribs) ? g.contribs : []).filter(function (c) { return c && okDate(c.d) && isFinite(c.amt); })
+        .slice(-80).map(function (c) { return { d: c.d, amt: round2(Number(c.amt)) }; }) };
+  }
+  function cleanBill(b) {
+    if (!b || typeof b.id !== 'string' || !okDate(b.due)) return null;
+    var a = num(b.amt);
+    if (!(a > 0)) return null;
+    var reps = REPEATS.map(function (r) { return r[0]; });
+    return { id: b.id.slice(0, 40), name: str(b.name, 40) || 'Bill', type: BILL_TYPES.indexOf(b.type) !== -1 ? b.type : 'Other',
+      amt: round2(a), due: b.due, rep: reps.indexOf(b.rep) !== -1 ? b.rep : 'monthly',
+      remind: [1, 3, 7].indexOf(Number(b.remind)) !== -1 ? Number(b.remind) : 3, done: b.done === true,
+      paid: (Array.isArray(b.paid) ? b.paid : []).filter(function (p) { return p && okDate(p.d) && isFinite(p.amt); })
+        .slice(0, 24).map(function (p) { return { d: p.d, amt: round2(Number(p.amt)) }; }) };
+  }
+  function cleanHold(x) {
+    if (!x || typeof x.id !== 'string') return null;
+    var q = num(x.qty);
+    if (!(q > 0)) return null;
+    return { id: x.id.slice(0, 40), name: str(x.name, 40) || 'Investment', cls: ASSET_CLASSES.indexOf(x.cls) !== -1 ? x.cls : 'Other',
+      qty: q, buy: Math.max(0, num(x.buy)), price: Math.max(0, num(x.price)), practice: x.practice === true,
+      upd: okDate(x.upd) ? x.upd : today() };
+  }
+  function cleanList(list, fn) {
+    return (Array.isArray(list) ? list : []).map(fn).filter(function (x) { return x; });
   }
   function makeExamples() {
     var now = new Date(), d = now.getDate(), y = now.getFullYear(), p = pad(now.getMonth() + 1);
@@ -434,10 +590,43 @@
       return { id: 'ex' + i, t: r[0], amt: r[2], cat: r[1], note: r[3], date: r[4], ts: i };
     });
   }
+  function exGoals() {
+    var t = today();
+    return [
+      { id: 'exg0', name: 'Emergency fund', type: 'Emergency savings', target: 1500, saved: 600, deadline: addDays(t, 240), created: addDays(t, -90),
+        contribs: [{ d: addDays(t, -40), amt: 150 }, { d: addDays(t, -20), amt: 150 }, { d: addDays(t, -5), amt: 100 }] },
+      { id: 'exg1', name: 'Trip to Cape Coast', type: 'Travel', target: 800, saved: 250, deadline: addDays(t, 150), created: addDays(t, -60),
+        contribs: [{ d: addDays(t, -30), amt: 100 }, { d: addDays(t, -10), amt: 50 }] }
+    ];
+  }
+  function exBills() {
+    var t = today();
+    return [
+      { id: 'exb0', name: 'Electricity', type: 'Electricity', amt: 120, due: addDays(t, 3), rep: 'monthly', remind: 3, done: false, paid: [{ d: addDays(t, -27), amt: 120 }] },
+      { id: 'exb1', name: 'Home internet', type: 'Internet', amt: 60, due: addDays(t, 9), rep: 'monthly', remind: 3, done: false, paid: [] },
+      { id: 'exb2', name: 'School fees', type: 'School fees', amt: 300, due: addDays(t, 20), rep: 'once', remind: 7, done: false, paid: [] },
+      { id: 'exb3', name: 'Loan repayment', type: 'Loan repayment', amt: 150, due: addDays(t, -2), rep: 'monthly', remind: 3, done: false, paid: [{ d: addDays(t, -32), amt: 150 }] }
+    ];
+  }
+  function exHolds() {
+    return [
+      { id: 'exh0', name: 'Global index fund (practice)', cls: 'ETF', qty: 10, buy: 50, price: 54.2, practice: true, upd: today() },
+      { id: 'exh1', name: 'Gold (practice)', cls: 'Gold', qty: 2, buy: 180, price: 191.5, practice: true, upd: today() }
+    ];
+  }
+  function goals() { return state.ex ? exGoals() : state.goals; }
+  function bills() { return state.ex ? exBills() : state.bills; }
+  function holds() { return state.ex ? exHolds() : state.holds; }
+  function leaveDemo() {
+    if (state.ex) { state.ex = false; state.entries = []; state.goals = []; state.bills = []; state.holds = []; }
+  }
   function applyData(s) {
     if (CURRENCIES.indexOf(s.cur) !== -1) state.cur = s.cur;
     state.budgets = cleanBudgets(s.budgets);
-    if (s.ex === true) { state.ex = true; state.entries = makeExamples(); }
+    state.goals = cleanList(s.goals, cleanGoal);
+    state.bills = cleanList(s.bills, cleanBill);
+    state.holds = cleanList(s.holds, cleanHold);
+    if (s.ex === true) { state.ex = true; state.entries = makeExamples(); state.goals = []; state.bills = []; state.holds = []; }
     else { state.ex = false; state.entries = s.entries.filter(valid).map(cleanEntry); }
   }
   function readStore(k) {
@@ -451,14 +640,16 @@
         s = { cur: SYM2CODE[old.cur] || 'GHS', ex: old.ex === true, entries: old.entries, budgets: {} };
       }
     }
-    if (s && Array.isArray(s.entries)) { applyData(s); return; }
-    state.ex = true;
-    state.entries = makeExamples();
+    if (s && Array.isArray(s.entries)) { applyData(s); }
+    else { state.ex = true; state.entries = makeExamples(); }
+    var r = readStore(RATES_KEY);
+    if (r && r.rates && typeof r.rates === 'object' && isFinite(r.ts)) rates = r;
   }
   function save() {
     try {
       localStorage.setItem(KEY, JSON.stringify({
-        cur: state.cur, ex: state.ex, budgets: state.budgets, entries: state.ex ? [] : state.entries
+        cur: state.cur, ex: state.ex, budgets: state.budgets, entries: state.ex ? [] : state.entries,
+        goals: state.ex ? [] : state.goals, bills: state.ex ? [] : state.bills, holds: state.ex ? [] : state.holds
       }));
       storageOk = true;
     } catch (e) { storageOk = false; }
@@ -476,6 +667,16 @@
       return (b.ts || 0) - (a.ts || 0);
     });
   }
+  function sumRange(from, to) {
+    var inc = 0, out = 0, by = {}, list = [];
+    state.entries.forEach(function (e) {
+      if (e.date < from || e.date > to) return;
+      list.push(e);
+      if (e.t === 'in') inc += e.amt;
+      else { out += e.amt; by[e.cat] = (by[e.cat] || 0) + e.amt; }
+    });
+    return { inc: round2(inc), out: round2(out), by: by, list: list };
+  }
   function totals(key) {
     var inc = 0, out = 0, by = {};
     entriesOf(key).forEach(function (e) {
@@ -483,6 +684,228 @@
       else { out += e.amt; by[e.cat] = (by[e.cat] || 0) + e.amt; }
     });
     return { inc: round2(inc), out: round2(out), by: by };
+  }
+  function allTimeBalance() {
+    var b = 0;
+    state.entries.forEach(function (e) { b += e.t === 'in' ? e.amt : -e.amt; });
+    return round2(b);
+  }
+  function suggestCat(text, t) {
+    var words = String(text || '').toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+    if (!words.length) return '';
+    var best = '', score = 0;
+    SMART[t].forEach(function (row) {
+      var keys = row[1].split(' '), s = 0;
+      words.forEach(function (w) { if (keys.indexOf(w) !== -1) s++; });
+      if (s > score) { score = s; best = row[0]; }
+    });
+    return best;
+  }
+
+  /* ---------- goals ---------- */
+  function goalInfo(g) {
+    var t = today();
+    var remaining = round2(Math.max(0, g.target - g.saved));
+    var done = remaining <= 0;
+    var pct = g.target > 0 ? Math.min(100, g.saved / g.target * 100) : 0;
+    var info = { remaining: remaining, done: done, pct: pct, weekly: null, monthly: null, daysLeft: null, overdue: false, est: null };
+    if (g.deadline) {
+      info.daysLeft = daysBetween(t, g.deadline);
+      if (!done) {
+        if (info.daysLeft <= 0) info.overdue = true;
+        else {
+          info.weekly = remaining / Math.max(1, Math.ceil(info.daysLeft / 7));
+          info.monthly = remaining / Math.max(1, Math.ceil(info.daysLeft / 30.4375));
+        }
+      }
+    }
+    var from = addDays(t, -60), sum = 0;
+    (g.contribs || []).forEach(function (c) { if (c.d >= from) sum += c.amt; });
+    var start = g.created > from ? g.created : from;
+    var window_ = Math.min(60, Math.max(14, daysBetween(start, t)));
+    var rate = sum / window_;
+    if (!done && rate > 0) info.est = addDays(t, Math.ceil(remaining / rate));
+    return info;
+  }
+  function goalsSaved() {
+    var s = 0; goals().forEach(function (g) { s += g.saved; }); return round2(s);
+  }
+  function goalAdds(key) {
+    var s = 0;
+    goals().forEach(function (g) { (g.contribs || []).forEach(function (c) { if (c.d.slice(0, 7) === key && c.amt > 0) s += c.amt; }); });
+    return s;
+  }
+
+  /* ---------- bills ---------- */
+  function billStatus(b) {
+    if (b.done) return { k: 'paid', label: 'Paid', days: null };
+    var d = daysBetween(today(), b.due);
+    if (d < 0) return { k: 'overdue', label: 'Overdue by ' + Math.abs(d) + (Math.abs(d) === 1 ? ' day' : ' days'), days: d };
+    if (d === 0) return { k: 'soon', label: 'Due today', days: d };
+    if (d === 1) return { k: 'soon', label: 'Due tomorrow', days: d };
+    if (d <= b.remind) return { k: 'soon', label: 'Due in ' + d + ' days', days: d };
+    return { k: 'ok', label: 'Due in ' + d + ' days', days: d };
+  }
+  function sortedBills() {
+    return bills().slice().sort(function (a, b) {
+      if (a.done !== b.done) return a.done ? 1 : -1;
+      return a.due < b.due ? -1 : a.due > b.due ? 1 : 0;
+    });
+  }
+
+  /* ---------- investments ---------- */
+  function holdValue(x) { return x.qty * x.price; }
+  function holdCost(x) { return x.qty * x.buy; }
+  function portfolio(practice) {
+    var v = 0, c = 0, byCls = {};
+    holds().forEach(function (x) {
+      if (x.practice !== practice) return;
+      v += holdValue(x); c += holdCost(x);
+      byCls[x.cls] = (byCls[x.cls] || 0) + holdValue(x);
+    });
+    return { value: round2(v), cost: round2(c), gain: round2(v - c), pct: c > 0 ? (v - c) / c * 100 : null, byCls: byCls };
+  }
+
+  /* ---------- financial health ---------- */
+  function healthScore() {
+    var cur = thisMonth(), keys = [addMonths(cur, -2), addMonths(cur, -1), cur];
+    var data = keys.map(function (k) { return { k: k, t: totals(k) }; });
+    var withInc = data.filter(function (d) { return d.t.inc > 0; });
+    var anyData = state.entries.length > 0 || goals().length > 0 || Object.keys(limits()).length > 0;
+    if (!anyData) return null;
+    var parts = [];
+    var ok = 0, sumInc = 0, sumOut = 0;
+    withInc.forEach(function (d) {
+      var saved = Math.max(0, d.t.inc - d.t.out) + (d.t.by['Savings'] || 0) + goalAdds(d.k);
+      if (saved >= d.t.inc * 0.1) ok++;
+      sumInc += d.t.inc; sumOut += d.t.out;
+    });
+    parts.push({ key: 'save', name: 'Savings consistency', max: 20,
+      pts: withInc.length ? 20 * ok / withInc.length : null,
+      note: withInc.length ? ok + ' of ' + withInc.length + (withInc.length === 1 ? ' month' : ' months') + ' where you set aside at least 10% of income' : 'Record your income to see this',
+      tip: 'Set aside a little every month, even 10% of what you receive. Moving it to a savings goal on payday helps.' });
+    var ratio = sumInc > 0 ? sumOut / sumInc : null;
+    var sp = ratio == null ? null : ratio <= 0.6 ? 20 : ratio >= 1.1 ? 0 : 20 * (1.1 - ratio) / 0.5;
+    parts.push({ key: 'spend', name: 'Spending habits', max: 20, pts: sp,
+      note: ratio == null ? 'Record your income to see this' : 'You spent ' + Math.round(ratio * 100) + '% of what you received over recent months',
+      tip: 'Try to keep spending under about 60% of income. Look at your biggest categories in Insights and trim one.' });
+    var lim = limits(), cats = Object.keys(lim);
+    var t0 = totals(cur), within = 0;
+    cats.forEach(function (c) { if ((t0.by[c] || 0) <= lim[c]) within++; });
+    parts.push({ key: 'budget', name: 'Budget performance', max: 20, pts: cats.length ? 20 * within / cats.length : 0,
+      note: cats.length ? within + ' of ' + cats.length + ' budgets on track this month' : 'You have not set any budgets yet',
+      tip: cats.length ? 'Keep each budgeted category under its limit. Check Plan to see which ones are close.' : 'Set a monthly limit for food, transport and bills in Plan. Budgets are the fastest way to improve this score.' });
+    var loans = bills().filter(function (b) { return b.type === 'Loan repayment' && !b.done; });
+    var dp = null;
+    if (loans.length) {
+      var s = 0, since = addDays(today(), -60);
+      loans.forEach(function (b) {
+        var st = billStatus(b);
+        if (st.k === 'overdue') return;
+        var recent = b.paid.some(function (p) { return p.d >= since; });
+        s += recent ? 1 : 0.7;
+      });
+      dp = 20 * s / loans.length;
+    }
+    parts.push({ key: 'debt', name: 'Debt repayment', max: 20, pts: dp,
+      note: loans.length ? loans.length + (loans.length === 1 ? ' loan' : ' loans') + ' tracked in Bills' : 'No loan repayments recorded, so this is left out',
+      tip: 'Pay loan instalments on time and mark them paid in Bills. Late payments lower this part of the score.' });
+    var em = goals().filter(function (g) { return g.type === 'Emergency savings'; });
+    var ep = 0, enote = 'No emergency savings goal yet';
+    if (em.length) {
+      var saved = 0, target = 0;
+      em.forEach(function (g) { saved += g.saved; target += g.target; });
+      var spent = 0, n = 0;
+      data.forEach(function (d) { if (d.t.out > 0) { spent += d.t.out; n++; } });
+      if (n > 0) {
+        var monthsCover = saved / (spent / n);
+        ep = 20 * Math.min(1, monthsCover / 3);
+        enote = 'Your emergency savings cover about ' + (Math.round(monthsCover * 10) / 10) + ' months of spending (goal: 3)';
+      } else { ep = 20 * Math.min(1, saved / target); enote = Math.round(Math.min(100, saved / target * 100)) + '% of your emergency goal saved'; }
+    }
+    parts.push({ key: 'emergency', name: 'Emergency savings', max: 20, pts: ep, note: enote,
+      tip: 'Aim for 3 months of spending in an emergency fund. Create a goal called Emergency savings in Plan and add to it regularly.' });
+    var got = 0, max = 0;
+    parts.forEach(function (p) { if (p.pts != null) { got += p.pts; max += p.max; } });
+    var scored = parts.filter(function (p) { return p.pts != null; }).length;
+    var score = (max > 0 && scored >= 2) ? Math.round(100 * got / max) : null;
+    var label = score == null ? '' : score >= 80 ? 'Strong' : score >= 60 ? 'Good' : score >= 40 ? 'Fair' : 'Needs attention';
+    return { score: score, label: label, parts: parts };
+  }
+
+  /* ---------- receipts (photos stay on this phone, in the browser's database) ---------- */
+  var idbp = null;
+  function idb() {
+    if (idbp) return idbp;
+    idbp = new Promise(function (res, rej) {
+      try {
+        var r = indexedDB.open('tallyleaf-receipts', 1);
+        r.onupgradeneeded = function () { r.result.createObjectStore('r'); };
+        r.onsuccess = function () { res(r.result); };
+        r.onerror = function () { rej(r.error); };
+      } catch (e) { rej(e); }
+    });
+    return idbp;
+  }
+  function rTx(mode, fn) {
+    return idb().then(function (db) {
+      return new Promise(function (res, rej) {
+        var tx = db.transaction('r', mode), req = fn(tx.objectStore('r'));
+        tx.oncomplete = function () { res(req ? req.result : undefined); };
+        tx.onerror = function () { rej(tx.error); };
+      });
+    });
+  }
+  function rPut(id, blob) { return rTx('readwrite', function (s) { return s.put(blob, id); }); }
+  function rGet(id) { return rTx('readonly', function (s) { return s.get(id); }); }
+  function rDel(id) { return rTx('readwrite', function (s) { return s.delete(id); }); }
+  function rKeys() { return rTx('readonly', function (s) { return s.getAllKeys(); }); }
+  function cleanOrphans() {
+    if (state.ex) return;
+    rKeys().then(function (keys) {
+      var used = {};
+      state.entries.forEach(function (e) { if (e.rid) used[e.rid] = 1; });
+      (keys || []).forEach(function (k) { if (!used[k]) rDel(k); });
+    }, function () {});
+  }
+  function compress(file) {
+    return new Promise(function (res, rej) {
+      var url = URL.createObjectURL(file), img = new Image();
+      img.onload = function () {
+        var s = Math.min(1, 1280 / Math.max(img.width, img.height));
+        var c = document.createElement('canvas');
+        c.width = Math.max(1, Math.round(img.width * s)); c.height = Math.max(1, Math.round(img.height * s));
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(url);
+        c.toBlob(function (b) { if (b) res(b); else rej(new Error('compress')); }, 'image/jpeg', 0.72);
+      };
+      img.onerror = function () { URL.revokeObjectURL(url); rej(new Error('image')); };
+      img.src = url;
+    });
+  }
+
+  /* ---------- exchange rates (public rate service, cached on this phone) ---------- */
+  function fetchRates() {
+    rateStatus = 'loading';
+    var done = function () { if (route === 'currency') render(); };
+    try {
+      fetch('https://open.er-api.com/v6/latest/USD').then(function (r) { return r.json(); }).then(function (j) {
+        if (j && j.result === 'success' && j.rates && j.rates.USD) {
+          rates = { base: 'USD', ts: (Number(j.time_last_update_unix) * 1000) || Date.now(), rates: j.rates };
+          try { localStorage.setItem(RATES_KEY, JSON.stringify(rates)); } catch (e) {}
+          rateStatus = 'ok';
+        } else rateStatus = 'error';
+        done();
+      }, function () { rateStatus = 'error'; done(); });
+    } catch (e) { rateStatus = 'error'; done(); }
+  }
+  function conv(amount, from, to) {
+    if (!rates || !rates.rates[from] || !rates.rates[to]) return null;
+    return amount / rates.rates[from] * rates.rates[to];
+  }
+  function stamp(ts) {
+    try { return new Date(ts).toLocaleString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }); }
+    catch (e) { return new Date(ts).toString(); }
   }
 
   /* ---------- small UI helpers ---------- */
@@ -520,23 +943,28 @@
   function monthBar() {
     return h('div', { class: 'months' },
       h('button', { class: 'iconbtn', type: 'button', 'aria-label': 'Previous month',
-        onclick: function () { viewMonth = addMonths(viewMonth, -1); render(); } }, '\u2039'),
+        onclick: function () { viewMonth = addMonths(viewMonth, -1); chartDay = null; render(); } }, '\u2039'),
       h('h2', null, monthName(viewMonth, true)),
       h('button', { class: 'iconbtn', type: 'button', 'aria-label': 'Next month', disabled: viewMonth >= thisMonth(),
-        onclick: function () { if (viewMonth < thisMonth()) { viewMonth = addMonths(viewMonth, 1); render(); } } }, '\u203A'));
+        onclick: function () { if (viewMonth < thisMonth()) { viewMonth = addMonths(viewMonth, 1); chartDay = null; render(); } } }, '\u203A'));
+  }
+  function curOptions(sel, value) {
+    var rest = CURRENCIES.filter(function (c) { return FEATURED.indexOf(c) === -1; });
+    FEATURED.concat(rest).forEach(function (c) { sel.append(h('option', { value: c }, curLabel(c))); });
+    sel.value = value;
+    return sel;
   }
   function currencySelect(id) {
-    var sel = h('select', { id: id, 'aria-label': 'Currency' });
-    CURRENCIES.forEach(function (c) { sel.append(h('option', { value: c }, curLabel(c))); });
-    sel.value = state.cur;
+    var sel = curOptions(h('select', { id: id, 'aria-label': 'Currency' }), state.cur);
     sel.addEventListener('change', function () { state.cur = sel.value; save(); render(); });
     return sel;
   }
+  function demoNote() { toast('This is an example. Tap Clear examples, then add your own.'); }
   function entryRow(e) {
     return h('button', { class: 'row', type: 'button', 'aria-label': 'Edit ' + e.cat + ' entry', onclick: function () { entrySheet(e); } },
       h('span', { class: 'row-main' },
         h('span', { class: 'row-cat' }, e.cat),
-        e.note ? h('span', { class: 'row-note' }, e.note) : null),
+        (e.note || e.rid) ? h('span', { class: 'row-note' }, (e.note || '') + (e.note && e.rid ? ' \u00B7 ' : '') + (e.rid ? 'Receipt attached' : '')) : null),
       h('span', { class: 'row-amt ' + e.t }, (e.t === 'in' ? '+' : '\u2212') + money(e.amt)));
   }
   function budgetRow(cat, spent, limit) {
@@ -552,15 +980,100 @@
   function exBanner() {
     if (!state.ex) return null;
     return h('div', { class: 'banner' },
-      h('p', null, 'You are looking at example entries. Choose your currency, then tap + to add your first real one.'),
+      h('p', null, 'You are looking at example data: entries, goals, bills and practice investments. Choose your currency, then tap + to add your first real entry.'),
       h('div', { class: 'line' },
         currencySelect('cur-home'),
         h('button', { class: 'btn small', type: 'button', onclick: function () {
-          state.ex = false; state.entries = []; save(); render();
+          leaveDemo(); save(); render();
         } }, 'Clear examples')));
   }
+  function backLink() { return h('a', { class: 'back', href: '#more' }, '\u2039 More'); }
+  function tile(label, value, sub, href, cls) {
+    return h('a', { class: 'tile', href: href },
+      h('p', { class: 'eyebrow' }, label), h('div', { class: 'tv num ' + (cls || '') }, value), h('span', { class: 'ts' }, sub));
+  }
+  function ring(score, size) {
+    var r = 42, c = 2 * Math.PI * r, p = score == null ? 0 : Math.max(0, Math.min(100, score)) / 100;
+    var col = score == null ? 'var(--line)' : score >= 80 ? 'var(--in)' : score >= 60 ? 'var(--brand)' : score >= 40 ? 'var(--gold)' : 'var(--out)';
+    var s = svg('svg', { viewBox: '0 0 100 100', width: size, height: size, role: 'img', 'aria-label': score == null ? 'No score yet' : 'Score ' + score + ' out of 100' },
+      svg('circle', { cx: 50, cy: 50, r: r, fill: 'none', stroke: 'var(--line)', 'stroke-width': 9 }),
+      svg('circle', { cx: 50, cy: 50, r: r, fill: 'none', stroke: col, 'stroke-width': 9, 'stroke-linecap': 'round',
+        'stroke-dasharray': (c * p) + ' ' + c, transform: 'rotate(-90 50 50)' }),
+      (function () { var t = svg('text', { x: 50, y: 57, 'text-anchor': 'middle', 'font-size': 26, 'font-weight': 700, fill: 'currentColor', 'font-family': 'inherit' }); t.textContent = score == null ? '\u2013' : String(score); return t; })());
+    return s;
+  }
+  function chipGroup(list, initial, label, onPick) {
+    var cur = initial, box = h('div', { class: 'chips', role: 'group', 'aria-label': label });
+    function draw() {
+      box.replaceChildren();
+      list.forEach(function (c) {
+        var v = Array.isArray(c) ? c[0] : c, l = Array.isArray(c) ? c[1] : c;
+        var b = h('button', { class: 'chip', type: 'button', 'aria-pressed': String(v === cur) }, l);
+        b.addEventListener('click', function () { cur = v; draw(); if (onPick) onPick(v); });
+        box.append(b);
+      });
+    }
+    draw();
+    return { el: box, get: function () { return cur; }, set: function (v) { cur = v; draw(); } };
+  }
+  function parseAmt(s) { return round2(parseFloat(String(s).replace(/,/g, ''))); }
+  function field(id, label, input) { return h('div', { class: 'field' }, h('label', { for: id }, label), input); }
+  function amtInput(id, value) {
+    return h('input', { class: 'big', id: id, inputmode: 'decimal', autocomplete: 'off', placeholder: '0.00', value: value ? String(value) : '' });
+  }
 
-  /* ---------- pages ---------- */
+  /* ---------- home dashboard ---------- */
+  function dailyChart() {
+    var p = viewMonth.split('-'), n = new Date(Number(p[0]), Number(p[1]), 0).getDate(), i;
+    var spent = [];
+    for (i = 0; i < n; i++) spent.push(0);
+    entriesOf(viewMonth).forEach(function (e) { if (e.t === 'out') spent[Number(e.date.slice(8)) - 1] += e.amt; });
+    var max = Math.max(1, Math.max.apply(null, spent)), tk = today();
+    var cols = spent.map(function (v, i2) {
+      var d = viewMonth + '-' + pad(i2 + 1), bar = h('span', { class: 'db' + (d === tk ? ' now' : '') });
+      bar.style.height = v > 0 ? Math.max(4, v / max * 100) + '%' : '2px';
+      return h('button', { class: 'dcol' + (chartDay === d ? ' sel' : ''), type: 'button', 'aria-label': dayLabel(d) + ': spent ' + money(v),
+        onclick: function () { chartDay = chartDay === d ? null : d; render(); } }, bar);
+    });
+    var grid = h('div', { class: 'dchart' }, cols);
+    grid.style.gridTemplateColumns = 'repeat(' + n + ', minmax(0, 1fr))';
+    var detail = (chartDay && chartDay.slice(0, 7) === viewMonth)
+      ? dayLabel(chartDay) + ': spent ' + money(spent[Number(chartDay.slice(8)) - 1]) : 'Tap a bar to see that day.';
+    var facts;
+    if (viewMonth === thisMonth()) {
+      facts = h('div', { class: 'facts' }, stat('Spent today', money(sumRange(tk, tk).out), 'out'),
+        stat('Spent this week', money(sumRange(weekStart(tk), tk).out), 'out'));
+    } else {
+      var t = totals(viewMonth);
+      facts = h('div', { class: 'facts' }, stat('Spent in total', money(t.out), 'out'), stat('Average per day', money(t.out / n), 'out'));
+    }
+    return h('section', { class: 'card' }, h('div', { class: 'card-h' }, h('h3', null, 'Spending this month'), h('a', { href: '#reports' }, 'Reports')),
+      grid,
+      h('div', { class: 'dticks' }, h('span', null, '1'), h('span', null, '8'), h('span', null, '15'), h('span', null, '22'), h('span', null, String(n))),
+      h('p', { class: 'detail num' }, detail), facts);
+  }
+  function billsCard() {
+    var list = sortedBills().filter(function (b) { return !b.done; }).slice(0, 3);
+    if (!list.length) return null;
+    return h('section', { class: 'card' },
+      h('div', { class: 'card-h' }, h('h3', null, 'Bills coming up'), h('a', { href: '#bills' }, 'See all')),
+      h('div', { class: 'rows' }, list.map(function (b) { return billLine(b, true); })));
+  }
+  function goalsCard() {
+    var list = goals().slice().sort(function (a, b) { return goalInfo(b).pct - goalInfo(a).pct; }).slice(0, 2);
+    return h('section', { class: 'card' },
+      h('div', { class: 'card-h' }, h('h3', null, 'Savings goals'), h('a', { href: '#goals' }, list.length ? 'See all' : 'Add a goal')),
+      list.length
+        ? h('div', { class: 'brows' }, list.map(function (g) {
+            var gi = goalInfo(g);
+            return h('a', { class: 'brow link', href: '#goals' },
+              h('span', { class: 'cat-h' }, h('span', null, g.name), h('span', { class: 'num muted' }, Math.round(gi.pct) + '%')),
+              h('span', { class: 'track' }, setWidth(h('span', { class: 'cfill' }), gi.pct)),
+              h('span', { class: 'brow-sub num' }, money(g.saved) + ' of ' + money(g.target)));
+          }))
+        : h('p', { class: 'empty' }, 'Save for a car, a house, school or an emergency fund. Set a target and Tallyleaf works out how much to save each week.'));
+  }
+
   function homePage() {
     var t = totals(viewMonth);
     var bal = round2(t.inc - t.out);
@@ -571,6 +1084,11 @@
     var glance = Object.keys(lim).map(function (c) { return { c: c, spent: t.by[c] || 0, l: lim[c] }; })
       .sort(function (a, b) { return b.spent / b.l - a.spent / a.l; }).slice(0, 3);
     var recent = sortEntries(entriesOf(viewMonth)).slice(0, 5);
+    var all = allTimeBalance(), hs = healthScore();
+    var inv = portfolio(false), prac = portfolio(true);
+    var invShow = inv.value > 0 || prac.value === 0 ? inv : prac;
+    var invSub = invShow === prac ? 'Practice only' : (invShow.pct != null ? (invShow.gain >= 0 ? '+' : '\u2212') + Math.abs(round2(invShow.pct)) + '% overall' : 'Nothing tracked yet');
+    var gs = goals();
 
     return h('div', { class: 'page' },
       exBanner(),
@@ -581,11 +1099,22 @@
         h('div', { class: 'bar' }, setWidth(h('div', { class: 'fill' + (t.out > t.inc ? ' over' : '') }), pct)),
         h('p', { class: 'barnote' }, note),
         h('div', { class: 'split' }, stat('Received', money(t.inc), 'in'), stat('Spent', money(t.out), 'out'))),
+      h('div', { class: 'tiles' },
+        tile('Total balance', signed(all), 'All recorded entries', '#activity', all < 0 ? 'neg' : ''),
+        tile('Saved in goals', money(goalsSaved()), gs.length ? gs.length + (gs.length === 1 ? ' goal' : ' goals') : 'No goals yet', '#goals'),
+        tile('Investments', money(invShow.value), invSub, '#invest', invShow.gain < 0 ? 'neg' : ''),
+        h('a', { class: 'tile health', href: '#health' },
+          h('div', null, h('p', { class: 'eyebrow' }, 'Health score'),
+            h('div', { class: 'ts' }, hs && hs.score != null ? hs.label : 'Add entries to see it')),
+          ring(hs ? hs.score : null, 56))),
+      dailyChart(),
+      billsCard(),
+      goalsCard(),
       h('section', { class: 'card' },
         h('div', { class: 'card-h' }, h('h3', null, 'Budgets'), h('a', { href: '#budgets' }, 'See all')),
         glance.length
           ? h('div', { class: 'brows' }, glance.map(function (g) { return budgetRow(g.c, g.spent, g.l); }))
-          : h('p', { class: 'empty' }, 'Set a limit for food, transport or bills in Budgets and watch it fill up.')),
+          : h('p', { class: 'empty' }, 'Set a limit for food, transport or bills in Plan and watch it fill up.')),
       h('section', { class: 'card' },
         h('div', { class: 'card-h' }, h('h3', null, 'Recent'), h('a', { href: '#activity' }, 'See all')),
         recent.length
@@ -617,10 +1146,11 @@
       });
     }
     return h('div', { class: 'page' }, exBanner(), monthBar(), chips, h('section', { class: 'card' }, list),
-      h('p', { class: 'msg' }, 'Tap any entry to change or delete it.'));
+      h('p', { class: 'msg' }, 'Tap any entry to change it, add a receipt photo or delete it.'));
   }
 
-  function budgetsPage() {
+  /* ---------- plan: budgets, goals, bills ---------- */
+  function budgetsContent() {
     var t = totals(viewMonth);
     var lim = limits();
     var capped = Object.keys(lim);
@@ -637,11 +1167,77 @@
           h('p', { class: 'bal num' + (spentCapped > totalLimit ? ' neg' : '') }, money(Math.abs(totalLimit - spentCapped)) + (spentCapped > totalLimit ? ' over' : ' left')),
           h('p', { class: 'barnote' }, money(spentCapped) + ' spent of ' + money(totalLimit) + ' across ' + capped.length + ' ' + (capped.length === 1 ? 'category' : 'categories')))
       : h('section', { class: 'card' }, h('p', { class: 'empty' }, 'Tap a category below to set a monthly limit. You will see how much is left as you spend.'));
-    return h('div', { class: 'page' }, exBanner(), monthBar(), summary,
+    return [monthBar(), summary,
       h('section', { class: 'card' }, h('div', { class: 'brows' },
-        cats.map(function (c) { return budgetRow(c, t.by[c] || 0, lim[c] || 0); }))));
+        cats.map(function (c) { return budgetRow(c, t.by[c] || 0, lim[c] || 0); })))];
+  }
+  function goalCard(g) {
+    var gi = goalInfo(g), demo = state.ex;
+    var est = gi.done ? 'Goal reached' : gi.est ? shortDate(gi.est) : 'Add savings to see';
+    return h('section', { class: 'card goal' },
+      h('button', { class: 'goal-main', type: 'button', onclick: function () { if (demo) demoNote(); else goalSheet(g); } },
+        h('span', { class: 'cat-h' }, h('span', null, g.name), h('span', { class: 'num muted' }, Math.round(gi.pct) + '%')),
+        h('span', { class: 'track big' }, setWidth(h('span', { class: 'cfill' + (gi.done ? ' done' : '') }), gi.pct)),
+        h('span', { class: 'brow-sub num' }, money(g.saved) + ' of ' + money(g.target) + ' \u00B7 ' + g.type)),
+      h('div', { class: 'facts f2' },
+        stat('Still to save', gi.done ? money(0) : money(gi.remaining)),
+        stat('Deadline', g.deadline ? (gi.overdue ? 'Passed ' + shortDate(g.deadline) : shortDate(g.deadline)) : 'None set'),
+        stat('Save each week', gi.weekly != null ? money(gi.weekly) : (gi.done ? '\u2013' : 'Set a deadline')),
+        stat('Save each month', gi.monthly != null ? money(gi.monthly) : (gi.done ? '\u2013' : 'Set a deadline'))),
+      h('p', { class: 'msg' }, 'At your recent pace you finish: ' + est),
+      h('div', { class: 'btns' },
+        h('button', { class: 'btn small', type: 'button', onclick: function () { if (demo) demoNote(); else contribSheet(g, 1); } }, 'Add money'),
+        h('button', { class: 'btn small', type: 'button', onclick: function () { if (demo) demoNote(); else contribSheet(g, -1); } }, 'Take out')));
+  }
+  function goalsContent() {
+    var gs = goals(), saved = goalsSaved(), tgt = 0;
+    gs.forEach(function (g) { tgt += g.target; });
+    return [
+      h('section', { class: 'card' },
+        h('div', { class: 'card-h' }, h('h3', null, 'Savings goals'),
+          h('button', { class: 'btn small primary-s', type: 'button', onclick: function () { goalSheet(null); } }, 'New goal')),
+        gs.length
+          ? h('p', { class: 'barnote nomargin' }, money(saved) + ' saved so far toward ' + money(tgt) + ' across ' + gs.length + (gs.length === 1 ? ' goal' : ' goals') + '.')
+          : h('p', { class: 'empty' }, 'No goals yet. Start with an emergency fund, a car, a house, a business, school or a trip.')),
+      gs.map(goalCard)];
+  }
+  function billLine(b, compact) {
+    var st = billStatus(b);
+    var main = h('button', { class: 'row', type: 'button', onclick: function () { if (state.ex) demoNote(); else billSheet(b); } },
+      h('span', { class: 'row-main' },
+        h('span', { class: 'row-cat' }, b.name),
+        h('span', { class: 'row-note' }, b.type + ' \u00B7 ' + (b.done ? 'Paid' : shortDate(b.due)) + (b.rep !== 'once' ? ' \u00B7 ' + REPEATS.filter(function (r) { return r[0] === b.rep; })[0][1].toLowerCase() : ''))),
+      h('span', { class: 'bill-right' }, h('span', { class: 'row-amt' }, money(b.amt)), h('span', { class: 'pill ' + st.k }, st.label)));
+    return main;
+  }
+  function billsContent() {
+    var list = sortedBills(), open = list.filter(function (b) { return !b.done; });
+    var overdue = open.filter(function (b) { return billStatus(b).k === 'overdue'; }).length;
+    var soon = open.filter(function (b) { return billStatus(b).k === 'soon'; }).length;
+    var sum = 0; open.forEach(function (b) { if (billStatus(b).days != null && billStatus(b).days <= 30) sum += b.amt; });
+    return [
+      h('section', { class: 'card' },
+        h('div', { class: 'card-h' }, h('h3', null, 'Bills and reminders'),
+          h('button', { class: 'btn small primary-s', type: 'button', onclick: function () { billSheet(null); } }, 'Add bill')),
+        open.length
+          ? h('p', { class: 'barnote nomargin' }, (overdue ? overdue + ' overdue. ' : '') + (soon ? soon + ' due soon. ' : '') + money(sum) + ' due in the next 30 days.')
+          : h('p', { class: 'empty' }, 'Add electricity, water, internet, rent, school fees or a loan repayment. Tallyleaf shows what is due when you open it.')),
+      list.length ? h('section', { class: 'card' }, h('div', { class: 'rows' },
+        list.map(function (b) {
+          return h('div', { class: 'billwrap' }, billLine(b),
+            b.done ? null : h('button', { class: 'btn small', type: 'button', onclick: function () { if (state.ex) demoNote(); else paySheet(b); } }, 'Mark as paid'));
+        }))) : null,
+      h('p', { class: 'msg' }, 'Reminders appear inside Tallyleaf when you open it. Tallyleaf does not take or send any payments. You pay your bills with your bank, mobile money or provider, then mark them paid here.')];
+  }
+  function planPage(tab) {
+    var segs = [['budgets', 'Budgets'], ['goals', 'Goals'], ['bills', 'Bills']];
+    var nav = h('div', { class: 'seg', role: 'navigation', 'aria-label': 'Plan sections' },
+      segs.map(function (s) { return h('a', { href: '#' + s[0], 'aria-current': s[0] === tab ? 'page' : null }, s[1]); }));
+    var body = tab === 'goals' ? goalsContent() : tab === 'bills' ? billsContent() : budgetsContent();
+    return h('div', { class: 'page' }, exBanner(), nav, body);
   }
 
+  /* ---------- insights, reports ---------- */
   function insightsPage() {
     var keys = [];
     for (var i = 5; i >= 0; i--) keys.push(addMonths(viewMonth, -i));
@@ -672,7 +1268,7 @@
         h('div', { class: 'track' }, setWidth(h('div', { class: 'cfill' }), it[1] / list[0][1] * 100))));
     });
 
-    return h('div', { class: 'page' }, exBanner(), monthBar(),
+    return h('div', { class: 'page' }, backLink(), exBanner(), monthBar(),
       h('section', { class: 'card' },
         h('h3', null, 'Last 6 months'),
         h('div', { class: 'chart' }, cols),
@@ -687,26 +1283,286 @@
       h('section', { class: 'card' }, h('h3', null, 'Where it went'), shares));
   }
 
+  function repRange() {
+    var d = repDate || today();
+    if (repMode === 'day') return [d, d];
+    if (repMode === 'week') { var s = weekStart(d); return [s, addDays(s, 6)]; }
+    var m = d.slice(0, 7), p = m.split('-');
+    return [m + '-01', m + '-' + pad(new Date(Number(p[0]), Number(p[1]), 0).getDate())];
+  }
+  function repShift(dir) {
+    var d = repDate || today();
+    if (repMode === 'day') d = addDays(d, dir);
+    else if (repMode === 'week') d = addDays(d, 7 * dir);
+    else d = addMonths(d.slice(0, 7), dir) + '-01';
+    repDate = d > today() ? today() : d;
+  }
+  function repLabel(r) {
+    if (repMode === 'day') return dayLabel(r[0]) + ' ' + r[0].slice(0, 4);
+    if (repMode === 'week') return shortDate(r[0]).replace(/ \d{4}$/, '') + ' \u2013 ' + shortDate(r[1]);
+    return monthName(r[0].slice(0, 7), true);
+  }
+  function csvCell(v) {
+    var s = String(v == null ? '' : v);
+    if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+    return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+  }
+  function reportsPage() {
+    var r = repRange(), t = sumRange(r[0], r[1]);
+    var span = daysBetween(r[0], r[1]) + 1, prevFrom = addDays(r[0], -span), prevTo = addDays(r[0], -1);
+    if (repMode === 'month') { var pm = addMonths(r[0].slice(0, 7), -1); prevFrom = pm + '-01'; prevTo = addDays(r[0], -1); }
+    var prev = sumRange(prevFrom, prevTo);
+    var change = prev.out > 0 ? Math.round((t.out - prev.out) / prev.out * 100) : null;
+    var cats = Object.keys(t.by).map(function (c) { return [c, t.by[c]]; }).sort(function (a, b) { return b[1] - a[1]; });
+    var top = t.list.filter(function (e) { return e.t === 'out'; }).sort(function (a, b) { return b.amt - a.amt; }).slice(0, 5);
+    var modes = [['day', 'Day'], ['week', 'Week'], ['month', 'Month']];
+    var nav = h('div', { class: 'months' },
+      h('button', { class: 'iconbtn', type: 'button', 'aria-label': 'Earlier', onclick: function () { repShift(-1); render(); } }, '\u2039'),
+      h('h2', null, repLabel(r)),
+      h('button', { class: 'iconbtn', type: 'button', 'aria-label': 'Later', disabled: r[1] >= today(), onclick: function () { repShift(1); render(); } }, '\u203A'));
+    function text() {
+      var lines = ['Tallyleaf report: ' + repLabel(r), 'Received: ' + money(t.inc), 'Spent: ' + money(t.out), 'Left: ' + signed(t.inc - t.out), ''];
+      if (cats.length) { lines.push('Spending by category:'); cats.forEach(function (c) { lines.push('- ' + c[0] + ': ' + money(c[1])); }); }
+      return lines.join('\n');
+    }
+    var msg = h('p', { class: 'msg', role: 'status' });
+    function copyReport() {
+      var txt = text();
+      try { navigator.clipboard.writeText(txt).then(function () { msg.textContent = 'Report copied. Paste it into a message or note.'; }, function () { msg.textContent = 'Could not copy. Your browser blocked it.'; }); }
+      catch (e) { msg.textContent = 'Could not copy. Your browser blocked it.'; }
+    }
+    function csv() {
+      var rows = [['Date', 'Type', 'Category', 'Amount (' + state.cur + ')', 'Note']];
+      sortEntries(t.list).reverse().forEach(function (e) { rows.push([e.date, e.t === 'in' ? 'Received' : 'Spent', e.cat, e.amt.toFixed(2), e.note]); });
+      var blob = new Blob(['\ufeff' + rows.map(function (x) { return x.map(csvCell).join(','); }).join('\r\n')], { type: 'text/csv' });
+      var a = h('a', { href: URL.createObjectURL(blob), download: 'tallyleaf-' + r[0] + '.csv' });
+      document.body.append(a); a.click(); a.remove();
+      msg.textContent = 'Your spreadsheet file is downloading.';
+    }
+    return h('div', { class: 'page' }, backLink(), exBanner(),
+      h('div', { class: 'seg', role: 'group', 'aria-label': 'Report period' },
+        modes.map(function (m) { return h('button', { class: 'segb', type: 'button', 'aria-pressed': String(repMode === m[0]), onclick: function () { repMode = m[0]; render(); } }, m[1]); })),
+      nav,
+      h('section', { class: 'card' },
+        h('div', { class: 'split' }, stat('Received', money(t.inc), 'in'), stat('Spent', money(t.out), 'out')),
+        h('p', { class: 'barnote' }, change == null ? 'Nothing spent in the period before, so there is nothing to compare.'
+          : (change === 0 ? 'Same spending as the period before.' : Math.abs(change) + '% ' + (change > 0 ? 'more' : 'less') + ' spending than the period before.'))),
+      h('section', { class: 'card' }, h('h3', null, 'Spending by category'),
+        cats.length ? cats.map(function (c) {
+          return h('div', { class: 'cat' }, h('div', { class: 'cat-h' }, h('span', null, c[0]), h('span', { class: 'num' }, money(c[1]) + ' \u00B7 ' + Math.round(c[1] / t.out * 100) + '%')),
+            h('div', { class: 'track' }, setWidth(h('div', { class: 'cfill' }), c[1] / cats[0][1] * 100)));
+        }) : h('p', { class: 'empty' }, 'No spending in this period.')),
+      top.length ? h('section', { class: 'card' }, h('h3', null, 'Biggest expenses'), h('div', { class: 'rows' }, top.map(entryRow))) : null,
+      h('section', { class: 'card stack' }, h('h3', null, 'Take your report with you'),
+        h('div', { class: 'btns' },
+          h('button', { class: 'btn small', type: 'button', onclick: copyReport }, 'Copy report text'),
+          h('button', { class: 'btn small', type: 'button', onclick: csv }, 'Download spreadsheet (CSV)')),
+        msg));
+  }
+
+  /* ---------- financial health ---------- */
+  function healthPage() {
+    var hs = healthScore();
+    var head = h('section', { class: 'card hero-h' },
+      ring(hs ? hs.score : null, 120),
+      h('div', null,
+        h('p', { class: 'eyebrow' }, 'Financial health score'),
+        h('div', { class: 'hl' }, hs && hs.score != null ? hs.label : 'Not enough data yet'),
+        h('p', { class: 'msg' }, hs ? 'Based on your last 3 months of entries, budgets, goals and bills.' : 'Add a few entries, a budget or a savings goal and your score appears here.')));
+    var parts = hs ? hs.parts.map(function (p) {
+      var pct = p.pts == null ? 0 : p.pts / p.max * 100;
+      return h('section', { class: 'card' },
+        h('div', { class: 'cat-h' }, h('span', null, p.name), h('span', { class: 'num muted' }, p.pts == null ? 'Left out' : Math.round(p.pts) + ' / ' + p.max)),
+        h('div', { class: 'track' }, setWidth(h('div', { class: 'cfill' + (pct < 40 && p.pts != null ? ' over' : '') }), pct)),
+        h('p', { class: 'msg' }, p.note), (p.pts == null || p.pts < p.max * 0.8) ? h('p', { class: 'tip' }, p.tip) : null);
+    }) : [];
+    return h('div', { class: 'page' }, backLink(), exBanner(), head, parts,
+      h('p', { class: 'msg' }, 'This is an educational indicator that Tallyleaf works out from the numbers you enter. It is not a credit score and banks do not use it.'));
+  }
+
+  /* ---------- investments ---------- */
+  var LEARN = [
+    ['US stocks', 'Shares of US companies, traded on exchanges such as the NYSE and Nasdaq.', 'Medium to high. Prices move every day.',
+      'Through a licensed broker or investment platform that accepts customers from your country.', 'Is the platform licensed? What are the fees and exchange-rate costs? Are there taxes on gains or dividends?'],
+    ['Ghanaian stocks', 'Shares of companies listed on the Ghana Stock Exchange (GSE).', 'Medium to high. Some shares trade rarely, so selling can take time.',
+      'Through a licensed stockbroker. In Ghana, check that the firm is licensed by the Securities and Exchange Commission (SEC Ghana).', 'How often does this share trade? What are the broker fees? How are dividends paid?'],
+    ['ETFs', 'A fund that holds many investments, such as a market index, and trades like a single share.', 'Medium. Spread across many holdings, but still goes up and down.',
+      'Through a broker or investment platform, the same way as shares.', 'What does the fund hold? What is its yearly cost? Which currency does it trade in?'],
+    ['REITs', 'Real estate investment trusts: companies that own property and pay out part of the rent they collect.', 'Medium. Depends on property values and interest rates.',
+      'Through a broker, as listed shares or funds.', 'What kind of property? How stable is the rent income? What are the fees?'],
+    ['Gold', 'A metal many people keep to hold value when prices rise.', 'Medium. It pays no income and the price can swing.',
+      'As physical gold, or through gold funds and ETFs.', 'Is the gold certified? Where is it stored? How big is the gap between the buying and selling price?'],
+    ['Bonds', 'Loans to a government or company that pay interest. Government treasury bills and bonds are common examples.', 'Low to medium. It depends on who borrows and for how long. Inflation can reduce what your interest is worth.',
+      'Through banks, licensed dealers or official government channels.', 'Who is borrowing? How long is the term? What is the interest rate and when is it paid?']
+  ];
+  function investPage() {
+    var tabs = h('div', { class: 'seg', role: 'group', 'aria-label': 'Investment sections' },
+      [['portfolio', 'My tracker'], ['learn', 'Learn']].map(function (x) {
+        return h('button', { class: 'segb', type: 'button', 'aria-pressed': String(invTab === x[0]), onclick: function () { invTab = x[0]; render(); } }, x[1]);
+      }));
+    var body;
+    if (invTab === 'learn') {
+      body = LEARN.map(function (c) {
+        return h('section', { class: 'card stack' }, h('h3', { class: 'plain' }, c[0]), h('p', null, c[1]),
+          h('p', null, h('strong', null, 'Risk: '), c[2]), h('p', null, h('strong', null, 'How people invest: '), c[3]),
+          h('p', null, h('strong', null, 'Ask first: '), c[4]));
+      });
+      body.push(h('p', { class: 'msg' }, 'Educational information only, not financial advice. Investments can lose value. Check that any broker or platform is licensed before you send money.'));
+    } else {
+      var real = portfolio(false), prac = portfolio(true), list = holds();
+      function summary(label, p) {
+        if (!list.some(function (x) { return x.practice === (label === 'Practice'); })) return null;
+        return h('section', { class: 'card' },
+          h('p', { class: 'eyebrow' }, label + ' portfolio'),
+          h('p', { class: 'bal num' }, money(p.value)),
+          h('p', { class: 'barnote' }, (p.gain >= 0 ? 'Up ' : 'Down ') + money(p.gain) + (p.pct != null ? ' (' + (p.gain >= 0 ? '+' : '\u2212') + Math.abs(round2(p.pct)) + '%)' : '') + ' since you bought'),
+          allocation(p));
+      }
+      function allocation(p) {
+        var keys = Object.keys(p.byCls).sort(function (a, b) { return p.byCls[b] - p.byCls[a]; });
+        if (!keys.length || p.value <= 0) return null;
+        var bar = h('div', { class: 'alloc' });
+        keys.forEach(function (k, i) { var s = h('span', { class: 'a' + (i % 6), title: k }); s.style.width = (p.byCls[k] / p.value * 100) + '%'; bar.append(s); });
+        return h('div', null, bar, h('div', { class: 'legend wrap' }, keys.map(function (k, i) {
+          return h('span', null, h('i', { class: 'a' + (i % 6) }), k + ' ' + Math.round(p.byCls[k] / p.value * 100) + '%'); })));
+      }
+      body = [
+        summary('My', real), summary('Practice', prac),
+        h('section', { class: 'card' },
+          h('div', { class: 'card-h' }, h('h3', null, 'Holdings'), h('button', { class: 'btn small primary-s', type: 'button', onclick: function () { holdSheet(null); } }, 'Add')),
+          list.length ? h('div', { class: 'rows' }, list.map(function (x) {
+            var g = holdValue(x) - holdCost(x), gp = holdCost(x) > 0 ? g / holdCost(x) * 100 : null;
+            return h('button', { class: 'row', type: 'button', onclick: function () { if (state.ex) demoNote(); else holdSheet(x); } },
+              h('span', { class: 'row-main' }, h('span', { class: 'row-cat' }, x.name),
+                h('span', { class: 'row-note' }, x.cls + (x.practice ? ' \u00B7 Practice' : '') + ' \u00B7 price updated ' + shortDate(x.upd))),
+              h('span', { class: 'bill-right' }, h('span', { class: 'row-amt' }, money(holdValue(x))),
+                h('span', { class: 'ts num ' + (g >= 0 ? 'gain' : 'neg') }, (g >= 0 ? '+' : '\u2212') + money(g) + (gp != null ? ' (' + Math.abs(Math.round(gp * 10) / 10) + '%)' : ''))));
+          })) : h('p', { class: 'empty' }, 'Add something you own, or a practice holding to see how it would have done. You type in the price yourself.')),
+        h('p', { class: 'msg' }, 'Tallyleaf tracks numbers you enter. It does not show live market prices and it cannot buy or sell investments. Practice holdings are for learning and are shown separately from real ones. Amounts are in ' + state.cur + '.')];
+    }
+    return h('div', { class: 'page' }, backLink(), exBanner(), tabs, body);
+  }
+
+  /* ---------- currency ---------- */
+  function currencyPage() {
+    if (!rates && rateStatus !== 'loading' && rateStatus !== 'error') fetchRates();
+    else if (rates && Date.now() - rates.ts > 36 * 3600 * 1000 && rateStatus !== 'loading' && rateStatus !== 'tried') { rateStatus = 'tried'; fetchRates(); }
+    if (!convState.from) convState.from = state.cur;
+    if (!convState.to) convState.to = state.cur === 'USD' ? 'GHS' : 'USD';
+    var out = h('p', { class: 'conv-out num' }), info = h('p', { class: 'msg' });
+    var amt = h('input', { id: 'c-amt', inputmode: 'decimal', autocomplete: 'off', value: convState.amt, 'aria-label': 'Amount' });
+    var from = curOptions(h('select', { id: 'c-from', 'aria-label': 'From' }), convState.from);
+    var to = curOptions(h('select', { id: 'c-to', 'aria-label': 'To' }), convState.to);
+    function calc() {
+      convState.amt = amt.value; convState.from = from.value; convState.to = to.value;
+      var a = parseFloat(String(amt.value).replace(/,/g, ''));
+      if (!rates) { out.textContent = rateStatus === 'loading' ? 'Loading rates\u2026' : 'Rates are not available right now.'; info.textContent = ''; return; }
+      if (!(a >= 0)) { out.textContent = 'Enter an amount.'; return; }
+      var v = conv(a, from.value, to.value);
+      if (v == null) { out.textContent = 'No rate for that pair.'; return; }
+      out.textContent = moneyIn(a, from.value) + ' = ' + moneyIn(v, to.value);
+      info.textContent = '1 ' + from.value + ' = ' + (conv(1, from.value, to.value)).toFixed(4) + ' ' + to.value;
+    }
+    [amt, from, to].forEach(function (el) { el.addEventListener('input', calc); el.addEventListener('change', calc); });
+    calc();
+    var status = rates
+      ? 'Rates last updated: ' + stamp(rates.ts) + (rateStatus === 'error' ? '. Could not refresh, showing saved rates.' : '.')
+      : (rateStatus === 'loading' ? 'Getting the latest rates\u2026' : 'Could not load rates. Check your internet and try again.');
+    var mine = [];
+    if (rates) {
+      var left = round2(totals(thisMonth()).inc - totals(thisMonth()).out), bal = allTimeBalance();
+      FEATURED.forEach(function (c) {
+        if (c === state.cur) return;
+        mine.push(h('div', { class: 'kv' }, h('span', null, c), h('span', { class: 'num' }, moneyIn(conv(bal, state.cur, c), c)),
+          h('span', { class: 'num muted' }, moneyIn(conv(left, state.cur, c), c))));
+      });
+    }
+    return h('div', { class: 'page' }, backLink(), exBanner(),
+      h('section', { class: 'card stack' }, h('h3', { class: 'plain' }, 'Show my amounts in'),
+        currencySelect('cur-more'),
+        h('p', { class: 'msg' }, 'This changes the currency shown in Tallyleaf. It does not convert the numbers you already entered.')),
+      h('section', { class: 'card stack' }, h('h3', { class: 'plain' }, 'Convert money'),
+        field('c-amt', 'Amount', amt),
+        h('div', { class: 'two' }, field('c-from', 'From', from), field('c-to', 'To', to)),
+        out, info),
+      rates ? h('section', { class: 'card' }, h('h3', null, 'Your numbers in other currencies'),
+        h('div', { class: 'kv head' }, h('span', null, ''), h('span', null, 'Total balance'), h('span', null, 'Left this month')), mine) : null,
+      h('section', { class: 'card stack' },
+        h('p', null, status),
+        h('div', { class: 'btns' }, h('button', { class: 'btn small', type: 'button', onclick: function () { fetchRates(); render(); } }, 'Refresh rates')),
+        h('p', { class: 'msg' }, 'Rates are mid-market rates from the free Exchange Rate API (open.er-api.com) and update about once a day. They are for guidance, and banks and mobile money providers charge their own rates and fees. Opening this page contacts that service, which can see your internet address but none of your entries.')));
+  }
+
+  /* ---------- plans, roadmap, more ---------- */
+  var PLAN_ROWS = [
+    ['Expense and income tracking', 'Free', 'Free'], ['Budgets by category', 'Free', 'Free'], ['Basic savings goals', 'Free', 'Free'],
+    ['Dashboard, reports and health score', 'Free', 'Free'], ['Bills and reminders', 'Free', 'Free'], ['Investment tracker', 'Free', 'Free'],
+    ['AI financial assistant', '\u2013', 'Planned'], ['Many savings goals and advanced reports', '\u2013', 'Planned'], ['Advanced analytics and extra investment tools', '\u2013', 'Planned']
+  ];
+  function plansPage() {
+    return h('div', { class: 'page' }, backLink(),
+      h('section', { class: 'card stack' }, h('h3', { class: 'plain' }, 'Free and Premium'),
+        h('p', null, 'Everything in Tallyleaf is free to use today. A Premium plan is planned for later. It is not on sale yet, and Tallyleaf does not take any payment.')),
+      h('section', { class: 'card' }, h('div', { class: 'kv head3' }, h('span', null, 'Feature'), h('span', null, 'Free'), h('span', null, 'Premium')),
+        PLAN_ROWS.map(function (r) { return h('div', { class: 'kv head3' }, h('span', null, r[0]), h('span', { class: 'muted' }, r[1]), h('span', { class: 'muted' }, r[2])); })),
+      h('p', { class: 'msg' }, 'Planned means we want to build it. It is not available yet.'));
+  }
+  function roadmapSheet() {
+    var items = [
+      ['Done', 'Savings goals, bills and reminders, financial health score, investment tracker, reports, receipts, 5 featured currencies with live rates.'],
+      ['Next: accounts', 'Sign up, log in, password recovery and syncing across your devices. This needs a secure server and database.'],
+      ['Then: AI assistant', 'Ask questions about your own spending and get personal answers. This needs accounts and a secure AI service, and your consent before any data is used.'],
+      ['Then: admin tools', 'Owner dashboard for users and usage. Needs accounts first.'],
+      ['Later: Premium and payments', 'Only after a licensed payment provider is connected.'],
+      ['Later: banks and mobile money', 'Only through official partners and approved connections. Nothing is simulated.']
+    ];
+    openSheet('What is coming', function (body) {
+      body.append(h('div', { class: 'stack' }, items.map(function (i) { return h('p', null, h('strong', null, i[0] + ': '), i[1]); }),
+        h('button', { class: 'btn primary', type: 'button', onclick: closeSheet }, 'Close')));
+    });
+  }
+  function linkRow(title, desc, href, onclick) {
+    var inner = [h('span', { class: 'row-main' }, h('span', { class: 'row-cat' }, title), h('span', { class: 'row-note' }, desc)), h('span', { class: 'chev', 'aria-hidden': 'true' }, '\u203A')];
+    return onclick ? h('button', { class: 'row', type: 'button', onclick: onclick }, inner) : h('a', { class: 'row', href: href }, inner);
+  }
   function morePage() {
+    return h('div', { class: 'page' },
+      h('section', { class: 'card' }, h('div', { class: 'rows' },
+        linkRow('Reports', 'Daily, weekly and monthly spending, copy or download', '#reports'),
+        linkRow('Insights', 'Six month chart and where your money went', '#insights'),
+        linkRow('Financial health', 'Your score out of 100 and how to improve it', '#health'),
+        linkRow('Investments', 'Learn the basics and track what you own', '#invest'),
+        linkRow('Currency', 'Choose your currency and convert with live rates', '#currency'))),
+      h('section', { class: 'card' }, h('div', { class: 'rows' },
+        linkRow('Free and Premium', 'What is included', '#plans'),
+        linkRow('What is coming', 'Accounts, AI assistant, banks and more', null, roadmapSheet),
+        linkRow('Settings', 'Backup, share and erase your data', '#settings'))),
+      h('p', { class: 'msg tag' }, 'Your Money. Your Future. One Platform.'));
+  }
+
+  function settingsPage() {
     var ta = h('textarea', { id: 'backup', rows: '5', spellcheck: 'false', 'aria-label': 'Backup text',
       placeholder: 'Your backup text shows here. To restore, paste a backup here and tap Restore.' });
     var msg = h('p', { class: 'msg', role: 'status' });
     var confirmBox = h('div', { class: 'confirm', hidden: true },
-      h('p', null, 'Erase every entry and limit on this phone? This cannot be undone.'),
+      h('p', null, 'Erase every entry, goal, bill, investment and limit on this phone? This cannot be undone.'),
       h('div', { class: 'btns' },
         h('button', { class: 'btn danger small', type: 'button', onclick: function () {
-          state.entries = []; state.budgets = {}; state.ex = false; save(); render(); toast('Everything erased');
+          state.entries = []; state.budgets = {}; state.goals = []; state.bills = []; state.holds = []; state.ex = false; save();
+          rKeys().then(function (k) { (k || []).forEach(function (x) { rDel(x); }); }, function () {});
+          render(); toast('Everything erased');
         } }, 'Yes, erase everything'),
         h('button', { class: 'btn small', type: 'button', onclick: function () { confirmBox.hidden = true; } }, 'Cancel')));
 
     function copyBackup() {
-      var txt = JSON.stringify({ app: 'money-planner', v: 1, cur: state.cur,
-        entries: state.ex ? [] : state.entries, budgets: state.budgets });
+      var txt = JSON.stringify({ app: 'money-planner', v: 2, cur: state.cur,
+        entries: state.ex ? [] : state.entries, budgets: state.budgets,
+        goals: state.ex ? [] : state.goals, bills: state.ex ? [] : state.bills, holds: state.ex ? [] : state.holds });
       ta.value = txt;
       function fail() { ta.focus(); ta.select(); msg.textContent = 'Select the text above and copy it.'; }
       try {
         navigator.clipboard.writeText(txt).then(function () {
-          msg.textContent = 'Copied. Paste it into a note or message to yourself.';
+          msg.textContent = 'Copied. Paste it into a note or message to yourself. Receipt photos are not included.';
         }, fail);
       } catch (e) { fail(); }
     }
@@ -714,20 +1570,20 @@
       try {
         var s = JSON.parse(ta.value);
         if (!s || !Array.isArray(s.entries)) throw new Error('bad');
-        applyData({ cur: s.cur, budgets: s.budgets, entries: s.entries, ex: false });
+        applyData({ cur: s.cur, budgets: s.budgets, entries: s.entries, goals: s.goals, bills: s.bills, holds: s.holds, ex: false });
         save(); render(); toast('Backup restored');
       } catch (e) { msg.textContent = 'That text is not a Tallyleaf backup.'; }
     }
 
-    return h('div', { class: 'page' },
+    return h('div', { class: 'page' }, backLink(),
       h('section', { class: 'card' },
         h('h3', null, 'Currency'),
         h('div', { class: 'field' },
-          h('label', { for: 'cur-more' }, 'Show amounts in'),
-          currencySelect('cur-more'))),
+          h('label', { for: 'cur-set' }, 'Show amounts in'),
+          currencySelect('cur-set'))),
       h('section', { class: 'card stack' },
         h('h3', null, 'Back up your data'),
-        h('p', null, 'Your entries are saved on this phone only. Copy a backup now and then, so you can restore it if the browser is cleared or you change phones.'),
+        h('p', null, 'Your entries, goals, bills and investments are saved on this phone only. Copy a backup now and then, so you can restore it if the browser is cleared or you change phones.'),
         ta,
         h('div', { class: 'btns' },
           h('button', { class: 'btn small', type: 'button', onclick: copyBackup }, 'Copy my data'),
@@ -749,6 +1605,9 @@
     var editing = !!entry;
     var t = editing ? entry.t : 'out';
     var cat = editing ? entry.cat : CATS[t][0];
+    var picked = editing;
+    var rid = editing && entry.rid ? entry.rid : '';
+    var newBlob = null, removeRid = false;
     openSheet(editing ? 'Edit entry' : 'Add entry', function (body) {
       var err = h('p', { class: 'err', role: 'alert' });
       var amount = h('input', { class: 'big', id: 'f-amount', inputmode: 'decimal', autocomplete: 'off', placeholder: '0.00',
@@ -759,6 +1618,7 @@
       var edited = false;
       date.addEventListener('input', function () { edited = true; });
       var chips = h('div', { class: 'chips', role: 'group', 'aria-label': 'Category' });
+      var hint = h('p', { class: 'msg nomargin', role: 'status' });
       var bOut = h('button', { type: 'button', 'aria-pressed': String(t === 'out') }, 'Spent');
       var bIn = h('button', { type: 'button', 'aria-pressed': String(t === 'in') }, 'Received');
 
@@ -768,10 +1628,7 @@
         if (cat && list.indexOf(cat) === -1) list.push(cat);
         list.forEach(function (c) {
           var b = h('button', { class: 'chip', type: 'button', 'aria-pressed': String(c === cat) }, c);
-          b.addEventListener('click', function () {
-            cat = c;
-            Array.prototype.forEach.call(chips.children, function (x) { x.setAttribute('aria-pressed', String(x.textContent === c)); });
-          });
+          b.addEventListener('click', function () { cat = c; picked = true; hint.textContent = ''; drawChips(); });
           chips.append(b);
         });
       }
@@ -784,24 +1641,71 @@
       }
       bOut.addEventListener('click', function () { setType('out'); });
       bIn.addEventListener('click', function () { setType('in'); });
+      note.addEventListener('input', function () {
+        if (picked) return;
+        var s = suggestCat(note.value, t);
+        if (s) { cat = s; drawChips(); hint.textContent = 'Suggested category: ' + s + '. Tap another to change it.'; }
+        else hint.textContent = '';
+      });
       drawChips();
+
+      /* receipt */
+      var rbox = h('div', { class: 'receipt' });
+      var objUrl = null;
+      function drawReceipt() {
+        rbox.replaceChildren();
+        if (objUrl) { URL.revokeObjectURL(objUrl); objUrl = null; }
+        var has = newBlob || (rid && !removeRid);
+        var file = h('input', { id: 'f-rcpt', type: 'file', accept: 'image/*', class: 'file' });
+        file.addEventListener('change', function () {
+          var f = file.files && file.files[0];
+          if (!f) return;
+          compress(f).then(function (b) { newBlob = b; removeRid = false; drawReceipt(); },
+            function () { err.textContent = 'That photo could not be read. Try another one.'; });
+        });
+        if (has) {
+          var img = h('img', { alt: 'Receipt photo', class: 'rimg' });
+          rbox.append(img);
+          if (newBlob) { objUrl = URL.createObjectURL(newBlob); img.src = objUrl; }
+          else rGet(rid).then(function (b) { if (b) { objUrl = URL.createObjectURL(b); img.src = objUrl; } else img.replaceWith(h('p', { class: 'msg' }, 'The receipt photo is not on this phone any more.')); }, function () {});
+          rbox.append(h('div', { class: 'btns' },
+            h('label', { class: 'btn small', for: 'f-rcpt' }, 'Replace photo'), file,
+            h('button', { class: 'btn danger small', type: 'button', onclick: function () { newBlob = null; removeRid = true; drawReceipt(); } }, 'Remove photo')));
+        } else {
+          rbox.append(h('label', { class: 'btn small', for: 'f-rcpt' }, 'Add receipt photo'), file,
+            h('p', { class: 'msg' }, 'Optional. The photo is shrunk and kept only on this phone.'));
+        }
+      }
+      drawReceipt();
 
       function doSave(ev) {
         ev.preventDefault();
-        var amt = round2(parseFloat(amount.value.replace(/,/g, '')));
+        var amt = parseAmt(amount.value);
         if (!(amt > 0)) { err.textContent = 'Enter an amount greater than 0.'; amount.focus(); return; }
         var d = (editing || edited) ? date.value : today();
         if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) d = today();
         var n = note.value.trim().slice(0, 80);
+        var target = entry;
         if (editing) {
           entry.t = t; entry.amt = amt; entry.cat = cat; entry.note = n; entry.date = d;
         } else {
-          if (state.ex) { state.entries = []; state.ex = false; }
-          state.entries.push({ id: uid(), t: t, amt: amt, cat: cat, note: n, date: d, ts: Date.now() });
+          leaveDemo();
+          target = { id: uid(), t: t, amt: amt, cat: cat, note: n, date: d, ts: Date.now() };
+          state.entries.push(target);
         }
-        viewMonth = d.slice(0, 7);
-        save(); closeSheet(); render();
-        toast(editing ? 'Entry updated' : (t === 'in' ? 'Received ' : 'Spent ') + money(amt) + ' added');
+        var oldRid = editing && entry.rid ? entry.rid : '';
+        function finish() {
+          viewMonth = d.slice(0, 7);
+          save(); closeSheet(); render();
+          toast(editing ? 'Entry updated' : (t === 'in' ? 'Received ' : 'Spent ') + money(amt) + ' added');
+        }
+        if (newBlob) {
+          var nid = uid();
+          rPut(nid, newBlob).then(function () { target.rid = nid; if (oldRid) rDel(oldRid); finish(); },
+            function () { toast('Entry saved, but the receipt photo could not be stored.'); viewMonth = d.slice(0, 7); save(); closeSheet(); render(); });
+        } else if (removeRid && oldRid) {
+          delete target.rid; rDel(oldRid); finish();
+        } else finish();
       }
       function doDelete() {
         var idx = state.entries.indexOf(entry);
@@ -819,10 +1723,11 @@
       body.append(h('form', { novalidate: true, onsubmit: doSave },
         h('div', { class: 'toggle', role: 'group', 'aria-label': 'Entry type' }, bOut, bIn),
         h('div', { class: 'field' }, h('label', { for: 'f-amount' }, 'Amount (' + state.cur + ')'), amount),
-        h('div', { class: 'field' }, h('label', null, 'Category'), chips),
+        h('div', { class: 'field' }, h('label', null, 'Category'), chips, hint),
         h('div', { class: 'two' },
           h('div', { class: 'field' }, h('label', { for: 'f-date' }, 'Date'), date),
           h('div', { class: 'field' }, h('label', { for: 'f-note' }, 'Note'), note)),
+        h('div', { class: 'field' }, h('label', null, 'Receipt'), rbox),
         err,
         h('button', { class: 'btn primary', type: 'submit' }, editing ? 'Save changes' : 'Add entry'),
         editing ? h('button', { class: 'btn danger', type: 'button', onclick: doDelete }, 'Delete entry') : null));
@@ -833,11 +1738,10 @@
     var current = limits()[cat] || 0;
     openSheet(cat + ' limit', function (body) {
       var err = h('p', { class: 'err', role: 'alert' });
-      var input = h('input', { class: 'big', id: 'f-limit', inputmode: 'decimal', autocomplete: 'off', placeholder: '0.00',
-        value: current ? String(current) : '' });
+      var input = amtInput('f-limit', current);
       function doSave(ev) {
         ev.preventDefault();
-        var v = round2(parseFloat(input.value.replace(/,/g, '')));
+        var v = parseAmt(input.value);
         if (!(v > 0)) { err.textContent = 'Enter a limit greater than 0, or remove the limit.'; input.focus(); return; }
         state.budgets[cat] = v; save(); closeSheet(); render(); toast('Limit saved');
       }
@@ -846,21 +1750,224 @@
         save(); closeSheet(); render(); toast('Limit removed');
       }
       body.append(h('form', { novalidate: true, onsubmit: doSave },
-        h('div', { class: 'field' }, h('label', { for: 'f-limit' }, 'Most you want to spend each month (' + state.cur + ')'), input),
+        field('f-limit', 'Most you want to spend each month (' + state.cur + ')', input),
         err,
         h('button', { class: 'btn primary', type: 'submit' }, 'Save limit'),
         current ? h('button', { class: 'btn danger', type: 'button', onclick: remove }, 'Remove limit') : null));
     });
   }
 
+  function confirmDelete(what, fn) {
+    var box = h('div', { class: 'confirm' }, h('p', null, 'Delete this ' + what + '? This cannot be undone.'),
+      h('div', { class: 'btns' },
+        h('button', { class: 'btn danger small', type: 'button', onclick: fn }, 'Yes, delete'),
+        h('button', { class: 'btn small', type: 'button', onclick: function () { box.remove(); } }, 'Cancel')));
+    return box;
+  }
+
+  function goalSheet(g) {
+    var editing = !!g;
+    openSheet(editing ? 'Edit goal' : 'New savings goal', function (body) {
+      var err = h('p', { class: 'err', role: 'alert' });
+      var name = h('input', { id: 'g-name', maxlength: '40', autocomplete: 'off', placeholder: 'For example: Emergency fund', value: editing ? g.name : '' });
+      var type = chipGroup(GOAL_TYPES, editing ? g.type : GOAL_TYPES[0], 'Goal type');
+      var target = amtInput('g-target', editing ? g.target : '');
+      var saved = amtInput('g-saved', '');
+      var dl = h('input', { id: 'g-dl', type: 'date', value: editing ? g.deadline : '' });
+      var holder = h('div', null);
+      function doSave(ev) {
+        ev.preventDefault();
+        var tg = parseAmt(target.value);
+        if (!(tg > 0)) { err.textContent = 'Enter a target amount greater than 0.'; target.focus(); return; }
+        var nm = name.value.trim().slice(0, 40) || type.get();
+        var d = dl.value && okDate(dl.value) ? dl.value : '';
+        if (d && d <= today() && !editing) { err.textContent = 'Pick a deadline after today, or leave it empty.'; dl.focus(); return; }
+        if (editing) { g.name = nm; g.type = type.get(); g.target = tg; g.deadline = d; }
+        else {
+          leaveDemo();
+          var sv = parseAmt(saved.value); if (!(sv > 0)) sv = 0;
+          state.goals.push({ id: uid(), name: nm, type: type.get(), target: tg, saved: sv, deadline: d, created: today(),
+            contribs: sv > 0 ? [{ d: today(), amt: sv }] : [] });
+        }
+        save(); closeSheet(); render(); toast(editing ? 'Goal updated' : 'Goal added');
+      }
+      function del() {
+        holder.replaceChildren(confirmDelete('goal', function () {
+          state.goals.splice(state.goals.indexOf(g), 1); save(); closeSheet(); render(); toast('Goal deleted');
+        }));
+      }
+      body.append(h('form', { novalidate: true, onsubmit: doSave },
+        field('g-name', 'Name', name),
+        h('div', { class: 'field' }, h('label', null, 'Type'), type.el),
+        field('g-target', 'Target amount (' + state.cur + ')', target),
+        editing ? null : field('g-saved', 'Already saved (optional)', saved),
+        field('g-dl', 'Deadline (optional)', dl),
+        err,
+        h('button', { class: 'btn primary', type: 'submit' }, editing ? 'Save changes' : 'Add goal'),
+        editing ? h('button', { class: 'btn danger', type: 'button', onclick: del }, 'Delete goal') : null,
+        holder));
+    });
+  }
+
+  function contribSheet(g, dir) {
+    openSheet(dir > 0 ? 'Add money to ' + g.name : 'Take money out of ' + g.name, function (body) {
+      var err = h('p', { class: 'err', role: 'alert' });
+      var input = amtInput('k-amt', '');
+      var also = h('input', { id: 'k-also', type: 'checkbox' });
+      function doSave(ev) {
+        ev.preventDefault();
+        var a = parseAmt(input.value);
+        if (!(a > 0)) { err.textContent = 'Enter an amount greater than 0.'; input.focus(); return; }
+        if (dir < 0 && a > g.saved) { err.textContent = 'You only have ' + money(g.saved) + ' saved in this goal.'; return; }
+        g.saved = round2(Math.max(0, g.saved + dir * a));
+        g.contribs = (g.contribs || []).concat([{ d: today(), amt: dir * a }]).slice(-80);
+        if (dir > 0 && also.checked) {
+          state.entries.push({ id: uid(), t: 'out', amt: a, cat: 'Savings', note: ('To goal: ' + g.name).slice(0, 80), date: today(), ts: Date.now() });
+        }
+        save(); closeSheet(); render();
+        toast(dir > 0 ? money(a) + ' added to ' + g.name : money(a) + ' taken out');
+      }
+      body.append(h('form', { novalidate: true, onsubmit: doSave },
+        field('k-amt', 'Amount (' + state.cur + ')', input),
+        dir > 0 ? h('label', { class: 'check', for: 'k-also' }, also, h('span', null, 'Also record it as money spent on Savings in Activity')) : null,
+        err,
+        h('button', { class: 'btn primary', type: 'submit' }, dir > 0 ? 'Add to goal' : 'Take out'),
+        h('p', { class: 'msg' }, 'This only updates your own record. Tallyleaf does not move any real money.')));
+    });
+  }
+
+  function billSheet(b) {
+    var editing = !!b;
+    openSheet(editing ? 'Edit bill' : 'Add bill', function (body) {
+      var err = h('p', { class: 'err', role: 'alert' });
+      var name = h('input', { id: 'b-name', maxlength: '40', autocomplete: 'off', placeholder: 'For example: ECG electricity', value: editing ? b.name : '' });
+      var type = chipGroup(BILL_TYPES, editing ? b.type : BILL_TYPES[0], 'Bill type');
+      var amt = amtInput('b-amt', editing ? b.amt : '');
+      var due = h('input', { id: 'b-due', type: 'date', value: editing ? b.due : addDays(today(), 7) });
+      var rep = h('select', { id: 'b-rep' }, REPEATS.map(function (r) { return h('option', { value: r[0] }, r[1]); }));
+      rep.value = editing ? b.rep : 'monthly';
+      var rem = h('select', { id: 'b-rem' }, [[1, '1 day before'], [3, '3 days before'], [7, '7 days before']].map(function (r) { return h('option', { value: String(r[0]) }, r[1]); }));
+      rem.value = String(editing ? b.remind : 3);
+      var holder = h('div', null);
+      function doSave(ev) {
+        ev.preventDefault();
+        var a = parseAmt(amt.value);
+        if (!(a > 0)) { err.textContent = 'Enter the bill amount.'; amt.focus(); return; }
+        if (!okDate(due.value)) { err.textContent = 'Pick the date it is due.'; due.focus(); return; }
+        var nm = name.value.trim().slice(0, 40) || type.get();
+        if (editing) { b.name = nm; b.type = type.get(); b.amt = a; b.due = due.value; b.rep = rep.value; b.remind = Number(rem.value); b.done = false; }
+        else {
+          leaveDemo();
+          state.bills.push({ id: uid(), name: nm, type: type.get(), amt: a, due: due.value, rep: rep.value, remind: Number(rem.value), done: false, paid: [] });
+        }
+        save(); closeSheet(); render(); toast(editing ? 'Bill updated' : 'Bill added');
+      }
+      function del() {
+        holder.replaceChildren(confirmDelete('bill', function () {
+          state.bills.splice(state.bills.indexOf(b), 1); save(); closeSheet(); render(); toast('Bill deleted');
+        }));
+      }
+      body.append(h('form', { novalidate: true, onsubmit: doSave },
+        field('b-name', 'Name', name),
+        h('div', { class: 'field' }, h('label', null, 'Type'), type.el),
+        field('b-amt', 'Amount (' + state.cur + ')', amt),
+        h('div', { class: 'two' }, field('b-due', 'Due date', due), field('b-rep', 'Repeats', rep)),
+        field('b-rem', 'Remind me', rem),
+        err,
+        h('button', { class: 'btn primary', type: 'submit' }, editing ? 'Save changes' : 'Add bill'),
+        editing ? h('button', { class: 'btn danger', type: 'button', onclick: del }, 'Delete bill') : null,
+        holder));
+    });
+  }
+
+  function paySheet(b) {
+    openSheet('Mark ' + b.name + ' as paid', function (body) {
+      var err = h('p', { class: 'err', role: 'alert' });
+      var amt = amtInput('p-amt', b.amt);
+      var also = h('input', { id: 'p-also', type: 'checkbox', checked: true });
+      function doSave(ev) {
+        ev.preventDefault();
+        var a = parseAmt(amt.value);
+        if (!(a > 0)) { err.textContent = 'Enter the amount you paid.'; amt.focus(); return; }
+        b.paid = [{ d: today(), amt: a }].concat(b.paid || []).slice(0, 24);
+        if (b.rep === 'once') b.done = true;
+        else b.due = addRepeat(b.due, b.rep);
+        if (also.checked) {
+          state.entries.push({ id: uid(), t: 'out', amt: a, cat: BILL_CAT[b.type] || 'Bills', note: b.name.slice(0, 80), date: today(), ts: Date.now() });
+        }
+        save(); closeSheet(); render();
+        toast(b.rep === 'once' ? 'Marked as paid' : 'Marked as paid. Next due ' + shortDate(b.due));
+      }
+      body.append(h('form', { novalidate: true, onsubmit: doSave },
+        field('p-amt', 'Amount you paid (' + state.cur + ')', amt),
+        h('label', { class: 'check', for: 'p-also' }, also, h('span', null, 'Also add it to Activity as money spent')),
+        err,
+        h('button', { class: 'btn primary', type: 'submit' }, 'Mark as paid'),
+        h('p', { class: 'msg' }, 'You pay with your bank, mobile money or provider. Tallyleaf only keeps your record.')));
+    });
+  }
+
+  function holdSheet(x) {
+    var editing = !!x;
+    openSheet(editing ? 'Edit holding' : 'Add holding', function (body) {
+      var err = h('p', { class: 'err', role: 'alert' });
+      var name = h('input', { id: 'h-name', maxlength: '40', autocomplete: 'off', placeholder: 'For example: Apple shares', value: editing ? x.name : '' });
+      var cls = chipGroup(ASSET_CLASSES, editing ? x.cls : ASSET_CLASSES[0], 'Type of investment');
+      var qty = amtInput('h-qty', editing ? x.qty : '');
+      var buy = amtInput('h-buy', editing ? x.buy : '');
+      var price = amtInput('h-price', editing ? x.price : '');
+      var prac = h('input', { id: 'h-prac', type: 'checkbox', checked: editing ? x.practice : false });
+      var holder = h('div', null);
+      function doSave(ev) {
+        ev.preventDefault();
+        var q = parseFloat(String(qty.value).replace(/,/g, '')), b = parseAmt(buy.value), p = parseAmt(price.value);
+        if (!(q > 0)) { err.textContent = 'Enter how many units you hold.'; qty.focus(); return; }
+        if (!(b >= 0) || buy.value === '') { err.textContent = 'Enter the price you paid for each unit.'; buy.focus(); return; }
+        if (!(p >= 0) || price.value === '') p = b;
+        var nm = name.value.trim().slice(0, 40) || cls.get();
+        if (editing) {
+          if (p !== x.price) x.upd = today();
+          x.name = nm; x.cls = cls.get(); x.qty = q; x.buy = b; x.price = p; x.practice = prac.checked;
+        } else {
+          leaveDemo();
+          state.holds.push({ id: uid(), name: nm, cls: cls.get(), qty: q, buy: b, price: p, practice: prac.checked, upd: today() });
+        }
+        save(); closeSheet(); render(); toast(editing ? 'Holding updated' : 'Holding added');
+      }
+      function del() {
+        holder.replaceChildren(confirmDelete('holding', function () {
+          state.holds.splice(state.holds.indexOf(x), 1); save(); closeSheet(); render(); toast('Holding deleted');
+        }));
+      }
+      body.append(h('form', { novalidate: true, onsubmit: doSave },
+        field('h-name', 'Name', name),
+        h('div', { class: 'field' }, h('label', null, 'Type'), cls.el),
+        h('div', { class: 'two' }, field('h-qty', 'Units held', qty), field('h-buy', 'Price paid per unit (' + state.cur + ')', buy)),
+        field('h-price', 'Price now per unit (' + state.cur + ')', price),
+        h('label', { class: 'check', for: 'h-prac' }, prac, h('span', null, 'This is a practice holding, not something I own')),
+        err,
+        h('p', { class: 'msg' }, 'You type the price yourself. Update it whenever you like to see how the value changes.'),
+        h('button', { class: 'btn primary', type: 'submit' }, editing ? 'Save changes' : 'Add holding'),
+        editing ? h('button', { class: 'btn danger', type: 'button', onclick: del }, 'Delete holding') : null,
+        holder));
+    });
+  }
+
   /* ---------- routing ---------- */
   function render() {
-    var builders = { home: homePage, activity: activityPage, budgets: budgetsPage, insights: insightsPage, more: morePage };
+    var builders = {
+      home: homePage, activity: activityPage, insights: insightsPage, reports: reportsPage, health: healthPage,
+      invest: investPage, currency: currencyPage, plans: plansPage, more: morePage, settings: settingsPage,
+      plan: function () { return planPage('budgets'); }, budgets: function () { return planPage('budgets'); },
+      goals: function () { return planPage('goals'); }, bills: function () { return planPage('bills'); }
+    };
     var view = $('view');
     view.replaceChildren(builders[route]());
     $('pagetitle').textContent = TITLES[route];
+    $('tagline').hidden = route !== 'home';
+    var tab = TAB_OF[route] || 'more';
     Array.prototype.forEach.call(document.querySelectorAll('.tabs a'), function (a) {
-      if (a.getAttribute('data-route') === route) a.setAttribute('aria-current', 'page');
+      if (a.getAttribute('data-route') === tab) a.setAttribute('aria-current', 'page');
       else a.removeAttribute('aria-current');
     });
   }
@@ -878,6 +1985,7 @@
   load();
   readRoute();
   render();
+  cleanOrphans();
 })();
 </script>
 
