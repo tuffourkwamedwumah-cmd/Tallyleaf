@@ -9,8 +9,8 @@
 <meta name="google-site-verification" content="K2Pn6OJApH0liWcPKBvuD8-jHIffjrH47iBwYbq99VA" />
 <meta name="msvalidate.01" content="5B356363B013616D9C23E94652DF57BF" />
 <link rel="canonical" href="https://tallyleaf.onrender.com/">
-<meta name="theme-color" content="#F2F5F0" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0E1611" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F7F3FE" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#151025" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -27,7 +27,7 @@
 <meta property="og:image" content="https://tallyleaf.onrender.com/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Tallyleaf logo: a gold coin with three rising green bars">
+<meta property="og:image:alt" content="Tallyleaf logo: a purple coin with three rising white bars">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Tallyleaf – Free money planner and budget tracker">
 <meta name="twitter:description" content="Tallyleaf is a free, simple money planner. Track what you spend and receive, set monthly budgets and see where your money goes, in any currency. Private on your phone.">
@@ -47,30 +47,37 @@
 <style>
   /* Layout: app shell with a header, one page at a time, and a bottom tab bar with a centre add button. Pages switch on the URL hash. */
   :root {
-    --bg: #F2F5F0;
+    --bg: #F7F3FE;
     --surface: #FFFFFF;
-    --field: #F6F8F5;
-    --ink: #142219;
-    --muted: #5B6B60;
-    --line: #DCE3DA;
-    --in: #0B6B3A;
-    --out: #B3261E;
-    --brand: #0B5D36;
+    --field: #F4EFFD;
+    --ink: #2B1B4F;
+    --muted: #6D6189;
+    --line: #E5DCF6;
+    --in: #1E8A63;
+    --out: #C0344B;
+    --brand: #6F4FDB;
+    --brand2: #8D6CF2;
+    --accent: #D8CBFA;
     --on-brand: #FFFFFF;
-    --gold: #C99A1B;
+    --gold: #B7791F;
+    --grad: linear-gradient(135deg, #6F4FDB 0%, #8D6CF2 100%);
+    --shadow: 0 8px 28px rgba(91, 63, 170, 0.10);
+    --shadow-s: 0 2px 10px rgba(91, 63, 170, 0.08);
     --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
     --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-      --bg: #0E1611; --surface: #16211A; --field: #0F1A13; --ink: #E8F0EA; --muted: #98A89D;
-      --line: #27362C; --in: #5BD08C; --out: #FF8A80; --brand: #4CC38A; --on-brand: #08150E; --gold: #E3B94A;
+      --bg: #151025; --surface: #1F1836; --field: #181229; --ink: #EFE9FF; --muted: #A99DC8;
+      --line: #33294F; --in: #5FD3A5; --out: #FF8FA0; --brand: #A58BFA; --brand2: #C0A9FF; --accent: #3A2D63; --on-brand: #1A0F3A; --gold: #E6B450;
+      --grad: linear-gradient(135deg, #A58BFA 0%, #C0A9FF 100%); --shadow: 0 8px 28px rgba(0, 0, 0, 0.35); --shadow-s: 0 2px 10px rgba(0, 0, 0, 0.3);
       color-scheme: dark;
     }
   }
   :root[data-theme="dark"] {
-    --bg: #0E1611; --surface: #16211A; --field: #0F1A13; --ink: #E8F0EA; --muted: #98A89D;
-    --line: #27362C; --in: #5BD08C; --out: #FF8A80; --brand: #4CC38A; --on-brand: #08150E; --gold: #E3B94A;
+    --bg: #151025; --surface: #1F1836; --field: #181229; --ink: #EFE9FF; --muted: #A99DC8;
+    --line: #33294F; --in: #5FD3A5; --out: #FF8FA0; --brand: #A58BFA; --brand2: #C0A9FF; --accent: #3A2D63; --on-brand: #1A0F3A; --gold: #E6B450;
+    --grad: linear-gradient(135deg, #A58BFA 0%, #C0A9FF 100%); --shadow: 0 8px 28px rgba(0, 0, 0, 0.35); --shadow-s: 0 2px 10px rgba(0, 0, 0, 0.3);
     color-scheme: dark;
   }
 
@@ -319,6 +326,73 @@
   .tag { text-align: center; font-family: var(--font-display); font-weight: 500; }
   .tabs-in { grid-template-columns: 1fr 1fr 68px 1fr 1fr; }
 
+  /* Light purple and white redesign */
+  body { background: radial-gradient(900px 360px at 50% -140px, rgba(141, 108, 242, 0.26), transparent 70%), var(--bg); background-repeat: no-repeat; background-color: var(--bg); }
+  .top h1 { letter-spacing: -0.02em; }
+  .tagline { color: var(--brand); font-weight: 600; letter-spacing: 0.01em; }
+  .logo { filter: drop-shadow(0 3px 8px rgba(111, 79, 219, 0.35)); }
+  .iconbtn { border-radius: 14px; box-shadow: var(--shadow-s); border-color: var(--line); transition: transform 0.15s ease, box-shadow 0.2s ease; }
+  .iconbtn:active { transform: scale(0.95); }
+  .card, .tile { border-radius: 20px; border-color: var(--line); box-shadow: var(--shadow); transition: transform 0.2s ease, box-shadow 0.2s ease; }
+  .tile { background: linear-gradient(180deg, var(--surface), var(--field)); }
+  .tile .tv { color: var(--ink); }
+  @media (hover: hover) {
+    a.tile:hover, .card:hover { transform: translateY(-2px); box-shadow: 0 12px 34px rgba(91, 63, 170, 0.16); }
+  }
+  a.tile:active, .btn:active, .chip:active { transform: scale(0.98); }
+  .card > h3, .card-h h3 { color: var(--ink); }
+  .card-h a, a { color: var(--brand); }
+  section[aria-label="Month summary"] { position: relative; overflow: hidden; background: linear-gradient(160deg, #FFFFFF 0%, #EFE7FF 100%); border-color: var(--accent); }
+  section[aria-label="Month summary"]::before { content: ""; position: absolute; right: -50px; top: -60px; width: 190px; height: 190px; border-radius: 50%; background: radial-gradient(circle, rgba(141, 108, 242, 0.30), transparent 70%); pointer-events: none; }
+  section[aria-label="Month summary"] > * { position: relative; }
+  :root[data-theme="dark"] section[aria-label="Month summary"] { background: linear-gradient(160deg, #241B45, #1F1836); }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) section[aria-label="Month summary"] { background: linear-gradient(160deg, #241B45, #1F1836); } }
+  .eyebrow { color: var(--brand); }
+  .bar { height: 10px; border-radius: 6px; background: var(--accent); }
+  .fill { background: var(--grad); border-radius: 6px; }
+  .fill.over { background: var(--out); }
+  .track { background: var(--accent); height: 8px; border-radius: 4px; }
+  .track.big { height: 12px; border-radius: 6px; }
+  .cfill { background: var(--grad); }
+  .cfill.over { background: var(--out); }
+  .cfill.done { background: var(--in); }
+  .fill, .cfill { transform-origin: left center; animation: grow 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  .a0 { background: #6F4FDB; } .a1 { background: #B79CF5; } .a2 { background: #4A7BD0; } .a3 { background: #D16BA5; } .a4 { background: #2AA6A6; } .a5 { background: #9B93B0; }
+  .btn { border-radius: 14px; box-shadow: var(--shadow-s); transition: transform 0.15s ease, box-shadow 0.2s ease; }
+  .btn.primary, .primary-s { background: var(--grad); border-color: transparent; color: var(--on-brand); box-shadow: 0 8px 20px rgba(111, 79, 219, 0.32); }
+  .btn.primary:hover { box-shadow: 0 10px 26px rgba(111, 79, 219, 0.42); }
+  .toggle button[aria-pressed="true"], .seg a[aria-current="page"], .seg .segb[aria-pressed="true"], .chip[aria-pressed="true"] { background: var(--grad); color: var(--on-brand); border-color: transparent; box-shadow: 0 4px 12px rgba(111, 79, 219, 0.28); }
+  .toggle, .seg { background: var(--field); border-radius: 14px; }
+  .chip { background: var(--surface); transition: transform 0.15s ease; }
+  input, select, textarea { border-radius: 12px; background: var(--field); transition: border-color 0.2s ease, box-shadow 0.2s ease; }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--brand2); box-shadow: 0 0 0 3px rgba(141, 108, 242, 0.25); }
+  .col.sel, .dcol.sel { background: var(--accent); }
+  .cb.in { background: var(--in); }
+  .tabs { background: rgba(255, 255, 255, 0.88); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); border-top: 1px solid var(--line); border-radius: 22px 22px 0 0; box-shadow: 0 -8px 30px rgba(91, 63, 170, 0.12); }
+  :root[data-theme="dark"] .tabs { background: rgba(31, 24, 54, 0.9); }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tabs { background: rgba(31, 24, 54, 0.9); } }
+  .tabs a { position: relative; transition: color 0.2s ease; }
+  .tabs a[aria-current="page"]::after { content: ""; position: absolute; top: 2px; width: 22px; height: 3px; border-radius: 3px; background: var(--grad); }
+  .fab { background: var(--grad); box-shadow: 0 10px 24px rgba(111, 79, 219, 0.45), 0 0 0 6px rgba(141, 108, 242, 0.14); transition: transform 0.2s ease; }
+  .fab:active { transform: translateY(-12px) scale(0.94); }
+  .sheet { background: rgba(43, 27, 79, 0.45); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); animation: fade 0.2s ease both; }
+  .panel { border-radius: 24px 24px 0 0; box-shadow: 0 -12px 40px rgba(43, 27, 79, 0.25); animation: rise 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  .pill { background: var(--field); }
+  .tip { background: var(--field); border-left: 3px solid var(--brand2); }
+  .banner { border-radius: 18px; border-color: var(--accent); background: var(--field); }
+  .toast { background: var(--ink); border-radius: 14px; box-shadow: var(--shadow); }
+  .toast-act { color: var(--accent); }
+  .page.enter { animation: pagein 0.35s ease both; }
+  .loader { display: flex; gap: 8px; justify-content: center; padding: 64px 0; }
+  .loader i { width: 12px; height: 12px; border-radius: 50%; background: var(--grad); animation: pulse 1s ease-in-out infinite; }
+  .loader i:nth-child(2) { animation-delay: 0.15s; } .loader i:nth-child(3) { animation-delay: 0.3s; }
+  @keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @keyframes pagein { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes rise { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+  @keyframes pulse { 0%, 100% { transform: scale(0.6); opacity: 0.4; } 50% { transform: scale(1); opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
 </style>
 </head>
 <body>
@@ -326,11 +400,12 @@
   <header class="top">
     <div class="brand">
       <svg class="logo" viewBox="0 0 32 32" role="img" aria-label="Tallyleaf logo">
-        <circle cx="16" cy="16" r="15" fill="#D9A81E"/>
-        <circle cx="16" cy="16" r="11.8" fill="none" stroke="#0B3D24" stroke-opacity="0.35" stroke-width="1.2"/>
-        <rect x="9.2" y="17.5" width="3.8" height="6" rx="1" fill="#0B3D24"/>
-        <rect x="14.1" y="13.5" width="3.8" height="10" rx="1" fill="#0B3D24"/>
-        <rect x="19" y="9" width="3.8" height="14.5" rx="1" fill="#0B3D24"/>
+        <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6F4FDB"/><stop offset="1" stop-color="#A98BF7"/></linearGradient></defs>
+        <circle cx="16" cy="16" r="15" fill="url(#lg)"/>
+        <circle cx="16" cy="16" r="11.8" fill="none" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="1.2"/>
+        <rect x="9.2" y="17.5" width="3.8" height="6" rx="1" fill="#FFFFFF"/>
+        <rect x="14.1" y="13.5" width="3.8" height="10" rx="1" fill="#FFFFFF"/>
+        <rect x="19" y="9" width="3.8" height="14.5" rx="1" fill="#FFFFFF"/>
       </svg>
       <h1 id="pagetitle">Tallyleaf</h1>
     </div>
@@ -339,7 +414,7 @@
     </a>
   </header>
   <p class="tagline" id="tagline">Your Money. Your Future. One Platform.</p>
-  <main id="view"><noscript>Tallyleaf needs JavaScript turned on to work.</noscript></main>
+  <main id="view"><div class="loader" aria-hidden="true"><i></i><i></i><i></i></div><noscript>Tallyleaf needs JavaScript turned on to work.</noscript></main>
   <footer class="about"><p><strong>Tallyleaf</strong> is a free money planner and budget tracker. Track what you spend and receive, set budgets and savings goals, keep bills on time and see your financial health, in any currency. Your entries stay on your own phone.</p><p>Made by Kwame Tuffour.</p></footer>
 </div>
 
@@ -1954,6 +2029,7 @@
   }
 
   /* ---------- routing ---------- */
+  var lastRoute = null;
   function render() {
     var builders = {
       home: homePage, activity: activityPage, insights: insightsPage, reports: reportsPage, health: healthPage,
@@ -1963,6 +2039,7 @@
     };
     var view = $('view');
     view.replaceChildren(builders[route]());
+    if (route !== lastRoute) { var pg = view.firstElementChild; if (pg) pg.classList.add('enter'); lastRoute = route; }
     $('pagetitle').textContent = TITLES[route];
     $('tagline').hidden = route !== 'home';
     var tab = TAB_OF[route] || 'more';
