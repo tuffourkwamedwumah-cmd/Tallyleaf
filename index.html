@@ -304,6 +304,19 @@
   .hl { font-family: var(--font-display); font-size: 24px; font-weight: 700; margin: 2px 0 6px; }
   .tip { margin: 6px 0 0; font-size: 13px; color: var(--ink); background: var(--field); border-radius: 8px; padding: 8px 10px; }
   .plain { font-family: var(--font-display); font-weight: 500; font-size: 16px; margin: 0; }
+  .est { display: flex; flex-direction: column; gap: 6px; }
+  .est-r { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+  .nwcard { display: block; text-decoration: none; color: var(--ink); }
+  .nwcard .bal { margin: 2px 0; }
+  .nwchart, .donut { display: block; max-width: 100%; height: auto; }
+  .nwchart { width: 100%; }
+  .donut-wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .dn-list { width: 100%; display: flex; flex-direction: column; }
+  .dn-row { display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 4px 8px; border: 0; background: none; border-radius: 10px; font-size: 14px; color: var(--ink); cursor: pointer; text-align: left; }
+  .dn-row[aria-pressed="true"] { background: var(--field); font-weight: 600; }
+  .dn-row i { width: 12px; height: 12px; border-radius: 3px; flex: none; }
+  .dn-n { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  .done-r { opacity: 0.7; }
   .alloc { display: flex; height: 10px; border-radius: 5px; overflow: hidden; background: var(--line); margin: 6px 0 10px; }
   .alloc span { display: block; height: 100%; }
   .a0 { background: var(--brand); } .a1 { background: var(--gold); } .a2 { background: #4A7BD0; } .a3 { background: #B05AA8; } .a4 { background: #2AA6A6; } .a5 { background: #8B8F94; }
@@ -470,12 +483,14 @@
   var BILL_TYPES = ['Electricity', 'Water', 'Internet', 'Rent', 'School fees', 'Loan repayment', 'Other'];
   var BILL_CAT = { 'Electricity': 'Bills', 'Water': 'Bills', 'Internet': 'Data & airtime', 'Rent': 'Bills', 'School fees': 'Family', 'Loan repayment': 'Other', 'Other': 'Bills' };
   var REPEATS = [['once', 'One time'], ['weekly', 'Every week'], ['monthly', 'Every month'], ['yearly', 'Every year']];
-  var ASSET_CLASSES = ['US stock', 'Ghana stock', 'ETF', 'REIT', 'Gold', 'Bond', 'Other'];
-  var ROUTES = ['home', 'activity', 'plan', 'budgets', 'goals', 'bills', 'insights', 'reports', 'health', 'invest', 'currency', 'plans', 'more', 'settings'];
+  var ASSET_CLASSES = ['US stock', 'Ghana stock', 'ETF', 'REIT', 'Mutual fund', 'Crypto', 'Real estate', 'Gold', 'Bond', 'Other'];
+  var ASSET_KINDS = ['Cash and bank', 'Mobile money', 'Property', 'Vehicle', 'Business', 'Other'];
+  var LIAB_KINDS = ['Loan', 'Credit card', 'Mortgage', 'Owed to someone', 'Other'];
+  var ROUTES = ['home', 'activity', 'plan', 'budgets', 'goals', 'bills', 'insights', 'reports', 'health', 'invest', 'currency', 'plans', 'more', 'settings', 'networth'];
   var TITLES = { home: 'Tallyleaf', activity: 'Activity', plan: 'Plan', budgets: 'Plan', goals: 'Plan', bills: 'Plan', insights: 'Insights',
-    reports: 'Reports', health: 'Financial health', invest: 'Investments', currency: 'Currency', plans: 'Plans', more: 'More', settings: 'Settings' };
+    reports: 'Reports', health: 'Financial health', invest: 'Investments', currency: 'Currency', plans: 'Plans', more: 'More', settings: 'Settings', networth: 'Net worth' };
   var TAB_OF = { home: 'home', activity: 'activity', plan: 'plan', budgets: 'plan', goals: 'plan', bills: 'plan' };
-  var BACK = { insights: 1, reports: 1, health: 1, invest: 1, currency: 1, plans: 1, settings: 1 };
+  var BACK = { networth: 1, insights: 1, reports: 1, health: 1, invest: 1, currency: 1, plans: 1, settings: 1 };
   var SMART = {
     out: [
       ['Food', 'market food rice waakye kenkey banku fufu lunch dinner breakfast restaurant chicken fish bread tomato onion grocer supermarket meal snack drink water sachet'],
@@ -495,7 +510,7 @@
     ]
   };
 
-  var state = { cur: 'GHS', entries: [], budgets: {}, goals: [], bills: [], holds: [], ex: true };
+  var state = { cur: 'GHS', entries: [], budgets: {}, goals: [], bills: [], holds: [], assets: [], liabs: [], nwHist: [], disp: '', ex: true };
   var rates = null, rateStatus = '';
   var route = 'home';
   var filter = 'all';
@@ -644,6 +659,19 @@
       qty: q, buy: Math.max(0, num(x.buy)), price: Math.max(0, num(x.price)), practice: x.practice === true,
       upd: okDate(x.upd) ? x.upd : today() };
   }
+  function cleanItem(kinds) {
+    return function (x) {
+      if (!x || typeof x.id !== 'string') return null;
+      var v = num(x.v);
+      if (!(v >= 0)) return null;
+      return { id: x.id.slice(0, 40), name: str(x.name, 40) || kinds[0], kind: kinds.indexOf(x.kind) !== -1 ? x.kind : 'Other', v: round2(v) };
+    };
+  }
+  var cleanAsset = cleanItem(ASSET_KINDS), cleanLiab = cleanItem(LIAB_KINDS);
+  function cleanHist(list) {
+    return (Array.isArray(list) ? list : []).filter(function (p) { return p && /^\d{4}-\d{2}$/.test(p.m || '') && isFinite(p.v); })
+      .map(function (p) { return { m: p.m, v: round2(Number(p.v)) }; }).sort(function (a, b) { return a.m < b.m ? -1 : 1; }).slice(-60);
+  }
   function cleanList(list, fn) {
     return (Array.isArray(list) ? list : []).map(fn).filter(function (x) { return x; });
   }
@@ -689,11 +717,13 @@
       { id: 'exh1', name: 'Gold (practice)', cls: 'Gold', qty: 2, buy: 180, price: 191.5, practice: true, upd: today() }
     ];
   }
+  function exAssets() { return [{ id: 'exa0', name: 'Savings account', kind: 'Cash and bank', v: 800 }, { id: 'exa1', name: 'Mobile money wallet', kind: 'Mobile money', v: 120 }]; }
+  function exLiabs() { return [{ id: 'exl0', name: 'Phone loan', kind: 'Loan', v: 250 }]; }
   function goals() { return state.ex ? exGoals() : state.goals; }
   function bills() { return state.ex ? exBills() : state.bills; }
   function holds() { return state.ex ? exHolds() : state.holds; }
   function leaveDemo() {
-    if (state.ex) { state.ex = false; state.entries = []; state.goals = []; state.bills = []; state.holds = []; }
+    if (state.ex) { state.ex = false; state.entries = []; state.goals = []; state.bills = []; state.holds = []; state.assets = []; state.liabs = []; state.nwHist = []; }
   }
   function applyData(s) {
     if (CURRENCIES.indexOf(s.cur) !== -1) state.cur = s.cur;
@@ -701,7 +731,11 @@
     state.goals = cleanList(s.goals, cleanGoal);
     state.bills = cleanList(s.bills, cleanBill);
     state.holds = cleanList(s.holds, cleanHold);
-    if (s.ex === true) { state.ex = true; state.entries = makeExamples(); state.goals = []; state.bills = []; state.holds = []; }
+    state.assets = cleanList(s.assets, cleanAsset);
+    state.liabs = cleanList(s.liabs, cleanLiab);
+    state.nwHist = cleanHist(s.nwHist);
+    state.disp = CURRENCIES.indexOf(s.disp) !== -1 ? s.disp : '';
+    if (s.ex === true) { state.ex = true; state.entries = makeExamples(); state.goals = []; state.bills = []; state.holds = []; state.assets = []; state.liabs = []; state.nwHist = []; }
     else { state.ex = false; state.entries = s.entries.filter(valid).map(cleanEntry); }
   }
   function readStore(k) {
@@ -717,14 +751,17 @@
     }
     if (s && Array.isArray(s.entries)) { applyData(s); }
     else { state.ex = true; state.entries = makeExamples(); }
+    snapNW();
     var r = readStore(RATES_KEY);
     if (r && r.rates && typeof r.rates === 'object' && isFinite(r.ts)) rates = r;
   }
   function save() {
+    snapNW();
     try {
       localStorage.setItem(KEY, JSON.stringify({
         cur: state.cur, ex: state.ex, budgets: state.budgets, entries: state.ex ? [] : state.entries,
-        goals: state.ex ? [] : state.goals, bills: state.ex ? [] : state.bills, holds: state.ex ? [] : state.holds
+        goals: state.ex ? [] : state.goals, bills: state.ex ? [] : state.bills, holds: state.ex ? [] : state.holds,
+        assets: state.ex ? [] : state.assets, liabs: state.ex ? [] : state.liabs, nwHist: state.ex ? [] : state.nwHist, disp: state.disp
       }));
       storageOk = true;
     } catch (e) { storageOk = false; }
@@ -841,12 +878,59 @@
     return { value: round2(v), cost: round2(c), gain: round2(v - c), pct: c > 0 ? (v - c) / c * 100 : null, byCls: byCls };
   }
 
+  /* ---------- net worth ---------- */
+  function assets() { return state.ex ? exAssets() : state.assets; }
+  function liabs() { return state.ex ? exLiabs() : state.liabs; }
+  function sumV(list) { var t = 0; list.forEach(function (x) { t += x.v; }); return round2(t); }
+  function netWorth() {
+    var cash = allTimeBalance(), inv = portfolio(false).value, gs = goalsSaved(), man = sumV(assets()), debt = sumV(liabs());
+    var owned = round2(cash + inv + gs + man);
+    return { cash: cash, inv: inv, goals: gs, manual: man, assets: owned, debts: debt, total: round2(owned - debt) };
+  }
+  function snapNW() {
+    if (state.ex) return;
+    if (!(state.entries.length || state.assets.length || state.liabs.length || state.holds.length || state.goals.length)) return;
+    var m = thisMonth(), v = netWorth().total, last = state.nwHist[state.nwHist.length - 1];
+    if (last && last.m === m) last.v = v; else state.nwHist.push({ m: m, v: v });
+    if (state.nwHist.length > 60) state.nwHist = state.nwHist.slice(-60);
+  }
+  function nwAt(key) {
+    var r = null;
+    state.nwHist.forEach(function (p) { if (p.m <= key) r = p; });
+    return r;
+  }
+  function estCurs() {
+    var list = [];
+    if (state.disp && state.disp !== state.cur) list.push(state.disp);
+    ['GHS', 'USD', 'GBP', 'EUR'].forEach(function (c) { if (c !== state.cur && list.indexOf(c) === -1) list.push(c); });
+    return list;
+  }
+  function ensureRates() { if (!rates && rateStatus !== 'loading' && rateStatus !== 'error') fetchRates(); }
+  function estBlock(n) {
+    ensureRates();
+    if (!rates) {
+      return h('div', null, h('p', { class: 'msg' }, rateStatus === 'error' ? 'Exchange rates could not load, so no estimates are shown.' : 'Loading exchange rates...'),
+        rateStatus === 'error' ? h('button', { class: 'btn small', type: 'button', onclick: function () { rateStatus = ''; fetchRates(); render(); } }, 'Try again') : null);
+    }
+    return h('div', { class: 'est' },
+      estCurs().map(function (c) {
+        var v = conv(n, state.cur, c);
+        return v == null ? null : h('div', { class: 'est-r' }, h('span', null, curLabel(c)), h('span', { class: 'num' }, '\u2248 ' + moneyIn(v, c)));
+      }),
+      h('p', { class: 'msg' }, 'These are estimates at the exchange rates of ' + stamp(rates.ts) + '. Your recorded amounts stay in ' + state.cur + '.'));
+  }
+  function estLine(n) {
+    ensureRates();
+    var c = estCurs()[0], v = rates && c ? conv(n, state.cur, c) : null;
+    return v == null ? '' : '\u2248 ' + moneyIn(v, c) + ' (estimate)';
+  }
+
   /* ---------- financial health ---------- */
   function healthScore() {
     var cur = thisMonth(), keys = [addMonths(cur, -2), addMonths(cur, -1), cur];
     var data = keys.map(function (k) { return { k: k, t: totals(k) }; });
     var withInc = data.filter(function (d) { return d.t.inc > 0; });
-    var anyData = state.entries.length > 0 || goals().length > 0 || Object.keys(limits()).length > 0;
+    var anyData = state.entries.length > 0 || goals().length > 0 || Object.keys(limits()).length > 0 || assets().length > 0 || liabs().length > 0;
     if (!anyData) return null;
     var parts = [];
     var ok = 0, sumInc = 0, sumOut = 0;
@@ -900,6 +984,19 @@
     }
     parts.push({ key: 'emergency', name: 'Emergency savings', max: 20, pts: ep, note: enote,
       tip: 'Aim for 3 months of spending in an emergency fund. Create a goal called Emergency savings in Plan and add to it regularly.' });
+    var nwv = netWorth(), np = null, nnote = 'Add what you own and owe in Net worth to see this';
+    if (nwv.debts > 0 || nwv.manual > 0 || nwv.inv > 0) {
+      var own = Math.max(0, nwv.assets);
+      if (nwv.debts === 0) { np = 20; nnote = 'You have no debts recorded'; }
+      else if (own <= 0) { np = 0; nnote = 'Your debts are larger than what you own'; }
+      else {
+        var dr = nwv.debts / own;
+        np = dr <= 0.2 ? 20 : dr >= 1 ? 0 : 20 * (1 - dr) / 0.8;
+        nnote = 'Your debts are ' + Math.round(dr * 100) + '% of what you own';
+      }
+    }
+    parts.push({ key: 'net', name: 'Assets and debts', max: 20, pts: np, note: nnote,
+      tip: 'Pay down debts that cost the most and keep adding to savings and investments. Record both in Net worth so Tallyleaf can track the gap.' });
     var got = 0, max = 0;
     parts.forEach(function (p) { if (p.pts != null) { got += p.pts; max += p.max; } });
     var scored = parts.filter(function (p) { return p.pts != null; }).length;
@@ -962,7 +1059,7 @@
   /* ---------- exchange rates (public rate service, cached on this phone) ---------- */
   function fetchRates() {
     rateStatus = 'loading';
-    var done = function () { if (route === 'currency') render(); };
+    var done = function () { if (route === 'currency' || route === 'networth' || route === 'home') render(); };
     try {
       fetch('https://open.er-api.com/v6/latest/USD').then(function (r) { return r.json(); }).then(function (j) {
         if (j && j.result === 'success' && j.rates && j.rates.USD) {
@@ -1149,6 +1246,31 @@
         : h('p', { class: 'empty' }, 'Save for a car, a house, school or an emergency fund. Set a target and Tallyleaf works out how much to save each week.'));
   }
 
+  function nwCard() {
+    var w = netWorth(), est = estLine(w.total);
+    return h('a', { class: 'card nwcard', href: '#networth' },
+      h('p', { class: 'eyebrow' }, 'Net worth'),
+      h('p', { class: 'bal num' + (w.total < 0 ? ' neg' : '') }, signed(w.total)),
+      h('p', { class: 'barnote' }, 'You own ' + money(w.assets) + ' \u00B7 You owe ' + money(w.debts)),
+      est ? h('p', { class: 'ts num' }, est) : null);
+  }
+  function startCard() {
+    if (state.ex) return null;
+    var steps = [
+      ['Add your first entry', state.entries.length > 0, function () { entrySheet(null); }],
+      ['Set a spending limit', Object.keys(limits()).length > 0, null, '#budgets'],
+      ['Create a savings goal', state.goals.length > 0, null, '#goals'],
+      ['Add what you own or owe', state.assets.length + state.liabs.length + state.holds.length > 0, null, '#networth']
+    ];
+    var done = steps.filter(function (x) { return x[1]; }).length;
+    if (done === steps.length) return null;
+    return h('section', { class: 'card' }, h('div', { class: 'card-h' }, h('h3', null, 'Get started'), h('span', { class: 'ts num' }, done + ' of ' + steps.length)),
+      h('div', { class: 'track' }, setWidth(h('div', { class: 'cfill' }), done / steps.length * 100)),
+      h('div', { class: 'rows' }, steps.map(function (x) {
+        var inner = [h('span', { class: 'row-main' }, h('span', { class: 'row-cat' }, (x[1] ? '\u2713 ' : '') + x[0])), x[1] ? null : h('span', { class: 'chev', 'aria-hidden': 'true' }, '\u203A')];
+        return x[1] ? h('div', { class: 'row done-r' }, inner) : (x[2] ? h('button', { class: 'row', type: 'button', onclick: x[2] }, inner) : h('a', { class: 'row', href: x[3] }, inner));
+      })));
+  }
   function homePage() {
     var t = totals(viewMonth);
     var bal = round2(t.inc - t.out);
@@ -1182,6 +1304,8 @@
           h('div', null, h('p', { class: 'eyebrow' }, 'Health score'),
             h('div', { class: 'ts' }, hs && hs.score != null ? hs.label : 'Add entries to see it')),
           ring(hs ? hs.score : null, 56))),
+      startCard(),
+      nwCard(),
       dailyChart(),
       billsCard(),
       goalsCard(),
@@ -1312,6 +1436,132 @@
     return h('div', { class: 'page' }, exBanner(), nav, body);
   }
 
+  /* ---------- donut chart ---------- */
+  var DONUT = ['#6F4FDB', '#B79CF5', '#4A7BD0', '#D16BA5', '#2AA6A6', '#9B93B0'];
+  function donut(list, total, label) {
+    var items = list.slice(0, 5), rest = 0;
+    list.slice(5).forEach(function (x) { rest += x[1]; });
+    if (rest > 0) items.push(['Other', rest]);
+    var r = 40, c = 2 * Math.PI * r, off = 0, S = 160;
+    var centerV = svg('text', { x: 80, y: 82, 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 700, fill: 'currentColor', 'font-family': 'inherit' });
+    var centerL = svg('text', { x: 80, y: 99, 'text-anchor': 'middle', 'font-size': 9, fill: 'var(--muted)', 'font-family': 'inherit' });
+    var detail = h('p', { class: 'detail num' }, 'Tap a slice or a name to see its share.');
+    var segs = [], rows = [];
+    function pick(i) {
+      var it = items[i];
+      centerV.textContent = Math.round(it[1] / total * 100) + '%';
+      centerL.textContent = it[0].length > 16 ? it[0].slice(0, 15) + '\u2026' : it[0];
+      detail.textContent = it[0] + ': ' + money(it[1]) + ' (' + Math.round(it[1] / total * 100) + '%)';
+      segs.forEach(function (sg, k) { sg.setAttribute('stroke-width', k === i ? 24 : 20); });
+      rows.forEach(function (rw, k) { rw.setAttribute('aria-pressed', String(k === i)); });
+    }
+    var g = svg('svg', { viewBox: '0 0 ' + S + ' ' + S, width: 160, height: 160, role: 'img', 'aria-label': label || 'Spending breakdown', class: 'donut' },
+      svg('circle', { cx: 80, cy: 80, r: r, fill: 'none', stroke: 'var(--line)', 'stroke-width': 20 }));
+    items.forEach(function (it, i) {
+      var len = it[1] / total * c;
+      var seg = svg('circle', { cx: 80, cy: 80, r: r, fill: 'none', stroke: DONUT[i % 6], 'stroke-width': 20,
+        'stroke-dasharray': Math.max(0, len - 1.5) + ' ' + c, 'stroke-dashoffset': -off, transform: 'rotate(-90 80 80)', style: 'cursor:pointer' });
+      seg.addEventListener('click', function () { pick(i); });
+      off += len; segs.push(seg); g.append(seg);
+    });
+    g.append(centerV, centerL);
+    items.forEach(function (it, i) {
+      rows.push(h('button', { class: 'dn-row', type: 'button', 'aria-pressed': 'false', onclick: function () { pick(i); } },
+        h('i', { style: 'background:' + DONUT[i % 6] }), h('span', { class: 'dn-n' }, it[0]),
+        h('span', { class: 'num muted' }, Math.round(it[1] / total * 100) + '%')));
+    });
+    centerV.textContent = money(total); centerL.textContent = 'spent';
+    return h('div', { class: 'donut-wrap' }, g, h('div', { class: 'dn-list' }, rows), detail);
+  }
+
+  /* ---------- net worth ---------- */
+  function nwChart() {
+    var hist = state.nwHist;
+    if (state.ex) return h('p', { class: 'empty' }, 'Your net worth history starts when you add your own data. Tallyleaf saves one point for each month you use it.');
+    if (hist.length < 2) return h('p', { class: 'empty' }, 'Tallyleaf saves your net worth once a month. Your first point is saved. The chart appears when you have two months.');
+    var W = 300, H = 120, P = 16, n = hist.length;
+    var vals = hist.map(function (x) { return x.v; }), mn = Math.min.apply(null, vals), mx = Math.max.apply(null, vals);
+    if (mx === mn) { mx += 1; mn -= 1; }
+    function X(i) { return P + i * (W - 2 * P) / (n - 1); }
+    function Y(v) { return H - P - (v - mn) / (mx - mn) * (H - 2 * P); }
+    var pts = hist.map(function (x, i) { return X(i).toFixed(1) + ',' + Y(x.v).toFixed(1); });
+    var detail = h('p', { class: 'detail num' }, 'Tap a point to see that month.');
+    var g = svg('svg', { viewBox: '0 0 ' + W + ' ' + H, class: 'nwchart', role: 'img', 'aria-label': 'Net worth by month' });
+    if (mn < 0 && mx > 0) g.append(svg('line', { x1: P, x2: W - P, y1: Y(0), y2: Y(0), stroke: 'var(--line)', 'stroke-dasharray': '4 4' }));
+    g.append(svg('polygon', { points: X(0) + ',' + (H - P) + ' ' + pts.join(' ') + ' ' + X(n - 1) + ',' + (H - P), fill: 'var(--accent)', opacity: 0.45 }));
+    g.append(svg('polyline', { points: pts.join(' '), fill: 'none', stroke: 'var(--brand)', 'stroke-width': 2.5, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }));
+    hist.forEach(function (x, i) {
+      var dot = svg('circle', { cx: X(i), cy: Y(x.v), r: i === n - 1 ? 5 : 4, fill: i === n - 1 ? 'var(--brand)' : 'var(--surface)', stroke: 'var(--brand)', 'stroke-width': 2, style: 'cursor:pointer' });
+      var hit = svg('circle', { cx: X(i), cy: Y(x.v), r: 14, fill: 'transparent', style: 'cursor:pointer' });
+      var say = function () { detail.textContent = monthName(x.m, true) + ': ' + signed(x.v); };
+      hit.addEventListener('click', say); dot.addEventListener('click', say);
+      g.append(dot, hit);
+    });
+    var last = hist[n - 1];
+    detail.textContent = monthName(last.m, true) + ': ' + signed(last.v);
+    return h('div', null, g,
+      h('div', { class: 'dticks' }, h('span', null, monthName(hist[0].m) + ' ' + hist[0].m.slice(2, 4)), h('span', null, monthName(last.m) + ' ' + last.m.slice(2, 4))), detail);
+  }
+  function nwLine(label, val, sub, href, onclick) {
+    var inner = [h('span', { class: 'row-main' }, h('span', { class: 'row-cat' }, label), sub ? h('span', { class: 'row-note' }, sub) : null),
+      h('span', { class: 'row-amt num' }, money(val))];
+    return onclick ? h('button', { class: 'row', type: 'button', onclick: onclick }, inner) : h('a', { class: 'row', href: href }, inner);
+  }
+  function networthPage() {
+    var w = netWorth(), as = assets(), ls = liabs();
+    function edit(kind, x) { return function () { if (state.ex) demoNote(); else itemSheet(kind, x); }; }
+    return h('div', { class: 'page' }, backLink(), exBanner(),
+      h('section', { class: 'card' },
+        h('p', { class: 'eyebrow' }, 'Your net worth'),
+        h('p', { class: 'bal num' + (w.total < 0 ? ' neg' : '') }, signed(w.total)),
+        h('p', { class: 'barnote' }, 'What you own (' + money(w.assets) + ') minus what you owe (' + money(w.debts) + ')'),
+        h('div', { class: 'split' }, stat('You own', money(w.assets), 'in'), stat('You owe', money(w.debts), 'out'))),
+      h('section', { class: 'card' }, h('h3', null, 'Estimated in other currencies'), estBlock(w.total)),
+      h('section', { class: 'card' }, h('h3', null, 'Net worth over time'), nwChart()),
+      h('section', { class: 'card' },
+        h('div', { class: 'card-h' }, h('h3', null, 'What you own'), h('button', { class: 'btn small primary-s', type: 'button', onclick: function () { if (state.ex) demoNote(); else itemSheet('asset', null); } }, 'Add')),
+        h('div', { class: 'rows' },
+          nwLine('Balance from your entries', w.cash, 'Received minus spent, all time', '#activity'),
+          nwLine('Investments', w.inv, 'Real holdings only, at the prices you typed', '#invest'),
+          nwLine('Savings goals', w.goals, 'Money set aside in your goals', '#goals'),
+          as.map(function (x) { return nwLine(x.name, x.v, x.kind, null, edit('asset', x)); })),
+        as.length ? null : h('p', { class: 'empty' }, 'Add savings accounts, mobile money, property, a car or a business. Type in what each is worth today.')),
+      h('section', { class: 'card' },
+        h('div', { class: 'card-h' }, h('h3', null, 'What you owe'), h('button', { class: 'btn small primary-s', type: 'button', onclick: function () { if (state.ex) demoNote(); else itemSheet('liab', null); } }, 'Add')),
+        ls.length ? h('div', { class: 'rows' }, ls.map(function (x) { return nwLine(x.name, x.v, x.kind, null, edit('liab', x)); }))
+          : h('p', { class: 'empty' }, 'Add loans, credit cards or money you owe someone. Net worth is what you own minus what you owe.')),
+      h('p', { class: 'msg' }, 'Property, vehicle and business values are numbers you type, so update them when they change. Practice holdings are left out. All amounts are in ' + state.cur + '.'));
+  }
+  function itemSheet(kind, x) {
+    var isA = kind === 'asset', list = isA ? state.assets : state.liabs, kinds = isA ? ASSET_KINDS : LIAB_KINDS, editing = !!x;
+    openSheet((editing ? 'Edit ' : 'Add ') + (isA ? 'asset' : 'debt'), function (body) {
+      var err = h('p', { class: 'err', role: 'alert' });
+      var name = h('input', { id: 'n-name', maxlength: '40', autocomplete: 'off', placeholder: isA ? 'For example: Savings account' : 'For example: Phone loan', value: editing ? x.name : '' });
+      var k = chipGroup(kinds, editing ? x.kind : kinds[0], 'Type');
+      var val = amtInput('n-val', editing ? x.v : '');
+      var holder = h('div', null);
+      function doSave(ev) {
+        ev.preventDefault();
+        var v = parseAmt(val.value);
+        if (!(v >= 0) || val.value === '') { err.textContent = isA ? 'Enter what it is worth today.' : 'Enter how much you still owe.'; val.focus(); return; }
+        var nm = name.value.trim().slice(0, 40) || k.get();
+        if (editing) { x.name = nm; x.kind = k.get(); x.v = v; }
+        else { leaveDemo(); (isA ? state.assets : state.liabs).push({ id: uid(), name: nm, kind: k.get(), v: v }); }
+        save(); closeSheet(); render(); toast(editing ? 'Saved' : 'Added');
+      }
+      function del() {
+        holder.replaceChildren(confirmDelete(isA ? 'asset' : 'debt', function () {
+          list.splice(list.indexOf(x), 1); save(); closeSheet(); render(); toast('Deleted');
+        }));
+      }
+      body.append(h('form', { novalidate: true, onsubmit: doSave },
+        field('n-name', 'Name', name), h('div', { class: 'field' }, h('label', null, 'Type'), k.el),
+        field('n-val', (isA ? 'Worth today (' : 'Still owed (') + state.cur + ')', val), err,
+        h('button', { class: 'btn primary', type: 'submit' }, editing ? 'Save changes' : (isA ? 'Add asset' : 'Add debt')),
+        editing ? h('button', { class: 'btn danger', type: 'button', onclick: del }, 'Delete') : null, holder));
+    });
+  }
+
   /* ---------- insights, reports ---------- */
   function insightsPage() {
     var keys = [];
@@ -1355,12 +1605,14 @@
         h('div', { class: 'facts' },
           stat('Average per day', money(t.out / days), 'out'),
           stat(saved != null && saved < 0 ? 'Overspent' : 'Saved', saved == null ? '\u2013' : Math.abs(saved) + '%', saved != null && saved < 0 ? 'out' : 'in'))),
-      h('section', { class: 'card' }, h('h3', null, 'Where it went'), shares));
+      h('section', { class: 'card' }, h('h3', null, 'Where it went'),
+        list.length && t.out > 0 ? donut(list, t.out, 'Spending by category') : null, shares));
   }
 
   function repRange() {
     var d = repDate || today();
     if (repMode === 'day') return [d, d];
+    if (repMode === 'year') return [d.slice(0, 4) + '-01-01', d.slice(0, 4) + '-12-31'];
     if (repMode === 'week') { var s = weekStart(d); return [s, addDays(s, 6)]; }
     var m = d.slice(0, 7), p = m.split('-');
     return [m + '-01', m + '-' + pad(new Date(Number(p[0]), Number(p[1]), 0).getDate())];
@@ -1369,11 +1621,13 @@
     var d = repDate || today();
     if (repMode === 'day') d = addDays(d, dir);
     else if (repMode === 'week') d = addDays(d, 7 * dir);
+    else if (repMode === 'year') d = addMonths(d.slice(0, 7), 12 * dir) + '-01';
     else d = addMonths(d.slice(0, 7), dir) + '-01';
     repDate = d > today() ? today() : d;
   }
   function repLabel(r) {
     if (repMode === 'day') return dayLabel(r[0]) + ' ' + r[0].slice(0, 4);
+    if (repMode === 'year') return r[0].slice(0, 4);
     if (repMode === 'week') return shortDate(r[0]).replace(/ \d{4}$/, '') + ' \u2013 ' + shortDate(r[1]);
     return monthName(r[0].slice(0, 7), true);
   }
@@ -1386,11 +1640,12 @@
     var r = repRange(), t = sumRange(r[0], r[1]);
     var span = daysBetween(r[0], r[1]) + 1, prevFrom = addDays(r[0], -span), prevTo = addDays(r[0], -1);
     if (repMode === 'month') { var pm = addMonths(r[0].slice(0, 7), -1); prevFrom = pm + '-01'; prevTo = addDays(r[0], -1); }
+    if (repMode === 'year') { var py = String(Number(r[0].slice(0, 4)) - 1); prevFrom = py + '-01-01'; prevTo = py + '-12-31'; }
     var prev = sumRange(prevFrom, prevTo);
     var change = prev.out > 0 ? Math.round((t.out - prev.out) / prev.out * 100) : null;
     var cats = Object.keys(t.by).map(function (c) { return [c, t.by[c]]; }).sort(function (a, b) { return b[1] - a[1]; });
     var top = t.list.filter(function (e) { return e.t === 'out'; }).sort(function (a, b) { return b.amt - a.amt; }).slice(0, 5);
-    var modes = [['day', 'Day'], ['week', 'Week'], ['month', 'Month']];
+    var modes = [['day', 'Day'], ['week', 'Week'], ['month', 'Month'], ['year', 'Year']];
     var nav = h('div', { class: 'months' },
       h('button', { class: 'iconbtn', type: 'button', 'aria-label': 'Earlier', onclick: function () { repShift(-1); render(); } }, '\u2039'),
       h('h2', null, repLabel(r)),
@@ -1414,6 +1669,36 @@
       document.body.append(a); a.click(); a.remove();
       msg.textContent = 'Your spreadsheet file is downloading.';
     }
+    function yearChart() {
+      var y = r[0].slice(0, 4), rows = [], mx = 1, i;
+      for (i = 1; i <= 12; i++) { var tk = totals(y + '-' + pad(i)); rows.push({ k: y + '-' + pad(i), inc: tk.inc, out: tk.out }); mx = Math.max(mx, tk.inc, tk.out); }
+      var detail = h('p', { class: 'detail num' }, 'Tap a month to see what you received and spent.');
+      var cols = rows.map(function (d) {
+        var ib = h('span', { class: 'cb in' }), ob = h('span', { class: 'cb out' });
+        ib.style.height = d.inc > 0 ? Math.max(3, d.inc / mx * 100) + '%' : '2px';
+        ob.style.height = d.out > 0 ? Math.max(3, d.out / mx * 100) + '%' : '2px';
+        return h('button', { class: 'col', type: 'button', 'aria-label': monthName(d.k, true) + ': received ' + money(d.inc) + ', spent ' + money(d.out),
+          onclick: function () { detail.textContent = monthName(d.k, true) + ': received ' + money(d.inc) + ', spent ' + money(d.out) + ', left ' + signed(d.inc - d.out); } },
+          h('span', { class: 'bars' }, ib, ob), h('span', { class: 'col-l' }, monthName(d.k).slice(0, 1)));
+      });
+      var ch = h('div', { class: 'chart' }, cols);
+      ch.style.gridTemplateColumns = 'repeat(12, minmax(0, 1fr))';
+      return h('section', { class: 'card' }, h('h3', null, 'Month by month'), ch,
+        h('div', { class: 'legend' }, h('span', null, h('i', { style: 'background:var(--in)' }), 'Received'), h('span', null, h('i', { style: 'background:var(--out)' }), 'Spent')), detail);
+    }
+    var endKey = r[1] > today() ? thisMonth() : r[1].slice(0, 7), startKey = addMonths(r[0].slice(0, 7), -1);
+    var nwEnd = nwAt(endKey), nwStart = nwAt(startKey);
+    var nwNote;
+    if (repMode === 'day' || repMode === 'week' || state.ex) nwNote = null;
+    else if (nwEnd && nwStart && nwStart.m !== nwEnd.m) nwNote = ['Net worth change', signed(round2(nwEnd.v - nwStart.v)), (nwEnd.v - nwStart.v) >= 0 ? 'in' : 'out'];
+    else nwNote = ['Net worth change', '\u2013', ''];
+    var added = 0;
+    goals().forEach(function (g) { (g.contribs || []).forEach(function (c) { if (c.d >= r[0] && c.d <= r[1] && c.amt > 0) added += c.amt; }); });
+    var invNow = portfolio(false);
+    var wealth = (repMode === 'month' || repMode === 'year') ? h('section', { class: 'card' }, h('h3', null, 'Savings, investments and net worth'),
+      h('div', { class: 'facts' }, stat('Added to goals', money(round2(added)), 'in'), stat('Investments now', money(invNow.value), invNow.gain < 0 ? 'out' : 'in')),
+      nwNote ? h('div', { class: 'facts', style: 'margin-top:12px' }, stat(nwNote[0], nwNote[1], nwNote[2]), stat('Net worth now', signed(netWorth().total), netWorth().total < 0 ? 'out' : 'in')) : null,
+      nwNote && nwNote[1] === '\u2013' ? h('p', { class: 'msg' }, 'Net worth change needs saved monthly points from before and after this period. Tallyleaf saves one each month you use it.') : null) : null;
     return h('div', { class: 'page' }, backLink(), exBanner(),
       h('div', { class: 'seg', role: 'group', 'aria-label': 'Report period' },
         modes.map(function (m) { return h('button', { class: 'segb', type: 'button', 'aria-pressed': String(repMode === m[0]), onclick: function () { repMode = m[0]; render(); } }, m[1]); })),
@@ -1422,6 +1707,9 @@
         h('div', { class: 'split' }, stat('Received', money(t.inc), 'in'), stat('Spent', money(t.out), 'out')),
         h('p', { class: 'barnote' }, change == null ? 'Nothing spent in the period before, so there is nothing to compare.'
           : (change === 0 ? 'Same spending as the period before.' : Math.abs(change) + '% ' + (change > 0 ? 'more' : 'less') + ' spending than the period before.'))),
+      repMode === 'year' ? yearChart() : null,
+      wealth,
+      cats.length && t.out > 0 ? h('section', { class: 'card' }, h('h3', null, 'Spending breakdown'), donut(cats, t.out, 'Spending breakdown')) : null,
       h('section', { class: 'card' }, h('h3', null, 'Spending by category'),
         cats.length ? cats.map(function (c) {
           return h('div', { class: 'cat' }, h('div', { class: 'cat-h' }, h('span', null, c[0]), h('span', { class: 'num' }, money(c[1]) + ' \u00B7 ' + Math.round(c[1] / t.out * 100) + '%')),
@@ -1443,7 +1731,7 @@
       h('div', null,
         h('p', { class: 'eyebrow' }, 'Financial health score'),
         h('div', { class: 'hl' }, hs && hs.score != null ? hs.label : 'Not enough data yet'),
-        h('p', { class: 'msg' }, hs ? 'Based on your last 3 months of entries, budgets, goals and bills.' : 'Add a few entries, a budget or a savings goal and your score appears here.')));
+        h('p', { class: 'msg' }, hs ? 'Based on your last 3 months of entries, budgets, goals and bills, plus what you own and owe.' : 'Add a few entries, a budget or a savings goal and your score appears here.')));
     var parts = hs ? hs.parts.map(function (p) {
       var pct = p.pts == null ? 0 : p.pts / p.max * 100;
       return h('section', { class: 'card' },
@@ -1465,6 +1753,12 @@
       'Through a broker or investment platform, the same way as shares.', 'What does the fund hold? What is its yearly cost? Which currency does it trade in?'],
     ['REITs', 'Real estate investment trusts: companies that own property and pay out part of the rent they collect.', 'Medium. Depends on property values and interest rates.',
       'Through a broker, as listed shares or funds.', 'What kind of property? How stable is the rent income? What are the fees?'],
+    ['Mutual funds', 'A pooled fund run by a manager. Many people put money in and the fund buys a mix of shares, bonds or other assets.', 'Low to high, depending on what the fund holds.',
+      'Through a licensed fund manager, a bank or an investment platform.', 'Who manages it and is it licensed? What are the entry and yearly fees? How easily can you take your money out?'],
+    ['Crypto', 'Digital coins such as Bitcoin that are traded online and not backed by a government.', 'Very high. Prices can fall by half or more in a short time.',
+      'Through crypto exchanges. Rules differ by country, so check what is allowed where you live.', 'Is the exchange regulated? How do you keep your coins safe? Could you accept losing all of it?'],
+    ['Real estate', 'Land or buildings you own directly, to live in, rent out or sell later.', 'Medium. Values change slowly, but it is hard to sell quickly.',
+      'By buying directly, with proper title checks, or through a real estate company or fund.', 'Is the title genuine and registered? What are the legal and tax costs? Who manages the property?'],
     ['Gold', 'A metal many people keep to hold value when prices rise.', 'Medium. It pays no income and the price can swing.',
       'As physical gold, or through gold funds and ETFs.', 'Is the gold certified? Where is it stored? How big is the gap between the buying and selling price?'],
     ['Bonds', 'Loans to a government or company that pay interest. Government treasury bills and bonds are common examples.', 'Low to medium. It depends on who borrows and for how long. Inflation can reduce what your interest is worth.',
@@ -1603,8 +1897,9 @@
   function morePage() {
     return h('div', { class: 'page' },
       h('section', { class: 'card' }, h('div', { class: 'rows' },
-        linkRow('Reports', 'Daily, weekly and monthly spending, copy or download', '#reports'),
+        linkRow('Reports', 'Daily, weekly, monthly and yearly, copy or download', '#reports'),
         linkRow('Insights', 'Six month chart and where your money went', '#insights'),
+        linkRow('Net worth', 'What you own minus what you owe, over time', '#networth'),
         linkRow('Financial health', 'Your score out of 100 and how to improve it', '#health'),
         linkRow('Investments', 'Learn the basics and track what you own', '#invest'),
         linkRow('Currency', 'Choose your currency and convert with live rates', '#currency'))),
@@ -1620,17 +1915,17 @@
       placeholder: 'Your backup text shows here. To restore, paste a backup here and tap Restore.' });
     var msg = h('p', { class: 'msg', role: 'status' });
     var confirmBox = h('div', { class: 'confirm', hidden: true },
-      h('p', null, 'Erase every entry, goal, bill, investment and limit on this phone? This cannot be undone.'),
+      h('p', null, 'Erase every entry, goal, bill, investment, asset, debt and limit on this phone? This cannot be undone.'),
       h('div', { class: 'btns' },
         h('button', { class: 'btn danger small', type: 'button', onclick: function () {
-          state.entries = []; state.budgets = {}; state.goals = []; state.bills = []; state.holds = []; state.ex = false; save();
+          state.entries = []; state.budgets = {}; state.goals = []; state.bills = []; state.holds = []; state.assets = []; state.liabs = []; state.nwHist = []; state.ex = false; save();
           rKeys().then(function (k) { (k || []).forEach(function (x) { rDel(x); }); }, function () {});
           render(); toast('Everything erased');
         } }, 'Yes, erase everything'),
         h('button', { class: 'btn small', type: 'button', onclick: function () { confirmBox.hidden = true; } }, 'Cancel')));
 
     function copyBackup() {
-      var txt = JSON.stringify({ app: 'money-planner', v: 2, cur: state.cur,
+      var txt = JSON.stringify({ app: 'money-planner', v: 3, cur: state.cur, disp: state.disp, assets: state.ex ? [] : state.assets, liabs: state.ex ? [] : state.liabs, nwHist: state.ex ? [] : state.nwHist,
         entries: state.ex ? [] : state.entries, budgets: state.budgets,
         goals: state.ex ? [] : state.goals, bills: state.ex ? [] : state.bills, holds: state.ex ? [] : state.holds });
       ta.value = txt;
@@ -1645,7 +1940,7 @@
       try {
         var s = JSON.parse(ta.value);
         if (!s || !Array.isArray(s.entries)) throw new Error('bad');
-        applyData({ cur: s.cur, budgets: s.budgets, entries: s.entries, goals: s.goals, bills: s.bills, holds: s.holds, ex: false });
+        applyData({ cur: s.cur, disp: s.disp, budgets: s.budgets, entries: s.entries, goals: s.goals, bills: s.bills, holds: s.holds, assets: s.assets, liabs: s.liabs, nwHist: s.nwHist, ex: false });
         save(); render(); toast('Backup restored');
       } catch (e) { msg.textContent = 'That text is not a Tallyleaf backup.'; }
     }
@@ -1655,7 +1950,17 @@
         h('h3', null, 'Currency'),
         h('div', { class: 'field' },
           h('label', { for: 'cur-set' }, 'Show amounts in'),
-          currencySelect('cur-set'))),
+          currencySelect('cur-set')),
+        h('div', { class: 'field' },
+          h('label', { for: 'disp-set' }, 'Also show estimates in'),
+          (function () {
+            var sel = h('select', { id: 'disp-set', 'aria-label': 'Estimate currency' }, h('option', { value: '' }, 'GHS, USD, GBP and EUR (default)'));
+            CURRENCIES.forEach(function (c) { sel.append(h('option', { value: c }, curLabel(c))); });
+            sel.value = state.disp;
+            sel.addEventListener('change', function () { state.disp = sel.value; save(); render(); });
+            return sel;
+          })(),
+          h('p', { class: 'msg' }, 'Estimates are labelled and use saved exchange rates. They never change what you recorded.'))),
       h('section', { class: 'card stack' },
         h('h3', null, 'Back up your data'),
         h('p', null, 'Your entries, goals, bills and investments are saved on this phone only. Copy a backup now and then, so you can restore it if the browser is cleared or you change phones.'),
@@ -2033,7 +2338,7 @@
   function render() {
     var builders = {
       home: homePage, activity: activityPage, insights: insightsPage, reports: reportsPage, health: healthPage,
-      invest: investPage, currency: currencyPage, plans: plansPage, more: morePage, settings: settingsPage,
+      invest: investPage, networth: networthPage, currency: currencyPage, plans: plansPage, more: morePage, settings: settingsPage,
       plan: function () { return planPage('budgets'); }, budgets: function () { return planPage('budgets'); },
       goals: function () { return planPage('goals'); }, bills: function () { return planPage('bills'); }
     };
