@@ -157,6 +157,7 @@
   .btn.danger { color: var(--out); }
   .btn.small { min-height: 40px; font-size: 14px; }
   .btns { display: flex; gap: 8px; flex-wrap: wrap; }
+  .btns.stackb { flex-direction: column; }
 
   .toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: var(--field); padding: 4px; border-radius: 12px; border: 1px solid var(--line); }
   .toggle button { min-height: 44px; border: 0; border-radius: 9px; background: transparent; font-weight: 600; cursor: pointer; color: var(--muted); }
@@ -755,16 +756,17 @@
     var r = readStore(RATES_KEY);
     if (r && r.rates && typeof r.rates === 'object' && isFinite(r.ts)) rates = r;
   }
-  function save() {
+  function dataObj() {
+    return {
+      cur: state.cur, ex: state.ex, budgets: state.budgets, entries: state.ex ? [] : state.entries,
+      goals: state.ex ? [] : state.goals, bills: state.ex ? [] : state.bills, holds: state.ex ? [] : state.holds,
+      assets: state.ex ? [] : state.assets, liabs: state.ex ? [] : state.liabs, nwHist: state.ex ? [] : state.nwHist, disp: state.disp
+    };
+  }
+  function save(fromCloud) {
     snapNW();
-    try {
-      localStorage.setItem(KEY, JSON.stringify({
-        cur: state.cur, ex: state.ex, budgets: state.budgets, entries: state.ex ? [] : state.entries,
-        goals: state.ex ? [] : state.goals, bills: state.ex ? [] : state.bills, holds: state.ex ? [] : state.holds,
-        assets: state.ex ? [] : state.assets, liabs: state.ex ? [] : state.liabs, nwHist: state.ex ? [] : state.nwHist, disp: state.disp
-      }));
-      storageOk = true;
-    } catch (e) { storageOk = false; }
+    try { localStorage.setItem(KEY, JSON.stringify(dataObj())); storageOk = true; } catch (e) { storageOk = false; }
+    if (fromCloud !== true) markDirty();
   }
   function limits() {
     var b = state.ex ? Object.assign({}, EX_BUDGETS, state.budgets) : state.budgets;
@@ -1079,6 +1081,156 @@
     try { return new Date(ts).toLocaleString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }); }
     catch (e) { return new Date(ts).toString(); }
   }
+
+  /* ---------- accounts and cloud backup (optional) ---------- */
+  /* The URL and the publishable key below are public by design. Row-level security in the database lets each signed-in person read and write only their own row. */
+  var CLOUD = { url: 'https://hclzrswnwfiaclnrncfz.supabase.co', key: 'sb_publishable_EpIGtVrvcxQ9GcI86zG20w_A6kyhEPR' };
+  var AUTH_KEY = 'tallyleaf-auth-v1';
+  var auth = readStore(AUTH_KEY);
+  var syncTimer = null, syncBusy = false, syncText = '';
+  function cloudOn() { return !!(CLOUD.url && CLOUD.key); }
+  function saveAuth() { try { localStorage.setItem(AUTH_KEY, JSON.stringify(auth)); } catch (e) {} }
+  function setSync(t) { syncText = t; var el = $('sync-status'); if (el) el.textContent = t; }
+  function api(path, opt) {
+    opt = opt || {};
+    var headers = Object.assign({ apikey: CLOUD.key, 'Content-Type': 'application/json' }, opt.headers || {});
+    return fetch(CLOUD.url + path, { method: opt.method || 'GET', headers: headers, body: opt.body ? JSON.stringify(opt.body) : undefined }).then(function (r) {
+      return r.text().then(function (t) {
+        var j = null; try { j = t ? JSON.parse(t) : null; } catch (e) {}
+        if (!r.ok) { var e = new Error((j && (j.error_description || j.msg || j.message || j.error)) || ('Request failed (' + r.status + ')')); e.status = r.status; throw e; }
+        return j;
+      });
+    });
+  }
+  function takeSession(j) {
+    if (!j || !j.access_token || !j.user) return false;
+    auth = { access: j.access_token, refresh: j.refresh_token, exp: Date.now() + (Number(j.expires_in) || 3600) * 1000,
+      uid: j.user.id, email: j.user.email || (auth && auth.email) || '', syncedAt: (auth && auth.uid === j.user.id) ? auth.syncedAt : '', dirty: auth && auth.uid === j.user.id ? auth.dirty : false };
+    saveAuth();
+    return true;
+  }
+  function token() {
+    if (!auth) return Promise.reject(new Error('Not signed in'));
+    if (auth.exp - Date.now() > 60000) return Promise.resolve(auth.access);
+    return api('/auth/v1/token?grant_type=refresh_token', { method: 'POST', body: { refresh_token: auth.refresh } }).then(function (j) {
+      if (!takeSession(j)) throw new Error('Session ended');
+      return auth.access;
+    }, function (e) {
+      if (e.status === 400 || e.status === 401) { auth = null; try { localStorage.removeItem(AUTH_KEY); } catch (x) {} setSync('Your session ended. Please sign in again.'); }
+      throw e;
+    });
+  }
+  function rest(path, opt) {
+    return token().then(function (t) {
+      opt = opt || {};
+      opt.headers = Object.assign({ Authorization: 'Bearer ' + t }, opt.headers || {});
+      return api('/rest/v1/' + path, opt);
+    });
+  }
+  function hasRealData() {
+    return !state.ex && (state.entries.length || state.goals.length || state.bills.length || state.holds.length || state.assets.length || state.liabs.length || Object.keys(state.budgets).length);
+  }
+  function markDirty() {
+    if (!cloudOn() || !auth || state.ex) return;
+    auth.dirty = true; saveAuth();
+    clearTimeout(syncTimer);
+    setSync('Saving to your account...');
+    syncTimer = setTimeout(pushNow, 1500);
+  }
+  function pushNow() {
+    if (!cloudOn() || !auth || state.ex || syncBusy) return Promise.resolve();
+    syncBusy = true;
+    var at = new Date().toISOString();
+    return rest('tally_data?on_conflict=user_id', { method: 'POST', headers: { Prefer: 'resolution=merge-duplicates,return=minimal' },
+      body: { user_id: auth.uid, data: dataObj(), updated_at: at } }).then(function () {
+      syncBusy = false; auth.syncedAt = at; auth.dirty = false; saveAuth(); setSync('Backed up to your account ' + stamp(Date.now()));
+    }, function (e) {
+      syncBusy = false; setSync('Not backed up yet: ' + (e.message || 'no connection') + '. It will try again when you make a change.');
+    });
+  }
+  function pullRow() {
+    return rest('tally_data?select=data,updated_at&limit=1').then(function (rows) { return rows && rows[0] ? rows[0] : null; });
+  }
+  function useCloud(row) {
+    applyData(Object.assign({}, row.data, { ex: false }));
+    auth.syncedAt = row.updated_at; auth.dirty = false; saveAuth(); save(true); render();
+    setSync('Loaded from your account ' + stamp(Date.now()));
+  }
+  function conflictSheet(row) {
+    openSheet('Which data do you want to keep?', function (body) {
+      body.append(h('p', null, 'This phone and your account both have data. Pick one. The other is replaced.'),
+        h('div', { class: 'btns stackb' },
+          h('button', { class: 'btn primary', type: 'button', onclick: function () { closeSheet(); useCloud(row); toast('Using your account data'); } }, 'Use my account data'),
+          h('button', { class: 'btn', type: 'button', onclick: function () { closeSheet(); auth.dirty = true; pushNow().then(function () { render(); toast('Using this phone\u2019s data'); }); } }, 'Use this phone\u2019s data')));
+    });
+  }
+  function syncCheck(first) {
+    if (!cloudOn() || !auth) return Promise.resolve();
+    setSync('Checking your account...');
+    return pullRow().then(function (row) {
+      if (!row) { if (hasRealData()) return pushNow(); setSync('Signed in. Add your first entry and it will be saved to your account.'); return null; }
+      var newer = !auth.syncedAt || row.updated_at > auth.syncedAt;
+      if (first && hasRealData()) { setSync('Waiting for your choice.'); conflictSheet(row); return null; }
+      if (newer && auth.dirty && hasRealData()) { setSync('Waiting for your choice.'); conflictSheet(row); return null; }
+      if (newer) { useCloud(row); return null; }
+      if (auth.dirty) return pushNow();
+      setSync('Up to date ' + stamp(Date.now()));
+      return null;
+    }, function (e) { setSync('Could not reach your account: ' + (e.message || 'no connection')); });
+  }
+  function accountCard() {
+    if (!cloudOn()) {
+      return h('section', { class: 'card stack' }, h('h3', null, 'Account'),
+        h('p', null, 'Accounts are not switched on yet. Your data stays on this phone. Use Copy my data below to keep a backup.'));
+    }
+    if (auth) {
+      return h('section', { class: 'card stack' }, h('h3', null, 'Account'),
+        h('p', null, 'Signed in as ', h('strong', null, auth.email)),
+        h('p', { class: 'msg', id: 'sync-status', role: 'status' }, syncText || (auth.dirty ? 'Changes waiting to be saved.' : 'Your data is backed up to your account.')),
+        h('div', { class: 'btns' },
+          h('button', { class: 'btn small', type: 'button', onclick: function () { syncCheck(false); } }, 'Sync now'),
+          h('button', { class: 'btn small', type: 'button', onclick: function () {
+            auth = null; try { localStorage.removeItem(AUTH_KEY); } catch (e) {} syncText = ''; render(); toast('Signed out. Your data is still on this phone.');
+          } }, 'Sign out')),
+        h('p', { class: 'msg' }, 'Receipt photos stay on this phone and are not saved to your account. If you use two phones at once, the last change saved wins.'),
+        h('button', { class: 'btn danger small', type: 'button', onclick: function () {
+          var box = $('cloud-del'); box.hidden = false;
+        } }, 'Delete my cloud copy'),
+        h('div', { class: 'confirm', id: 'cloud-del', hidden: true },
+          h('p', null, 'This removes the copy saved in your account. Data on this phone stays. Your sign-in stays too.'),
+          h('div', { class: 'btns' },
+            h('button', { class: 'btn danger small', type: 'button', onclick: function () {
+              rest('tally_data?user_id=eq.' + encodeURIComponent(auth.uid), { method: 'DELETE' }).then(function () { auth.syncedAt = ''; auth.dirty = true; saveAuth(); setSync('Cloud copy deleted.'); $('cloud-del').hidden = true; toast('Cloud copy deleted'); },
+                function (e) { setSync('Could not delete: ' + e.message); });
+            } }, 'Yes, delete it'),
+            h('button', { class: 'btn small', type: 'button', onclick: function () { $('cloud-del').hidden = true; } }, 'Cancel'))));
+    }
+    var email = h('input', { id: 'a-email', type: 'email', autocomplete: 'email', inputmode: 'email', placeholder: 'you@example.com' });
+    var pw = h('input', { id: 'a-pw', type: 'password', autocomplete: 'current-password', placeholder: 'At least 8 characters' });
+    var msg = h('p', { class: 'msg', role: 'status' });
+    function go(kind) {
+      var em = email.value.trim().toLowerCase(), pass = pw.value;
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) { msg.textContent = 'Enter a valid email address.'; email.focus(); return; }
+      if (pass.length < 8) { msg.textContent = 'Use a password of at least 8 characters.'; pw.focus(); return; }
+      msg.textContent = kind === 'up' ? 'Creating your account...' : 'Signing in...';
+      var req = kind === 'up' ? api('/auth/v1/signup', { method: 'POST', body: { email: em, password: pass } })
+        : api('/auth/v1/token?grant_type=password', { method: 'POST', body: { email: em, password: pass } });
+      req.then(function (j) {
+        if (!takeSession(j)) { msg.textContent = 'Check your email and open the link we sent, then come back and sign in.'; return; }
+        pw.value = ''; syncText = ''; render(); syncCheck(true);
+      }, function (e) { msg.textContent = e.message || 'Something went wrong. Try again.'; });
+    }
+    return h('section', { class: 'card stack' }, h('h3', null, 'Account'),
+      h('p', null, 'Optional. Sign in to keep a backup of your data in your own private account, and open it on another phone. You can keep using Tallyleaf without one.'),
+      h('form', { novalidate: true, onsubmit: function (ev) { ev.preventDefault(); go('in'); } },
+        field('a-email', 'Email', email), field('a-pw', 'Password', pw),
+        h('div', { class: 'btns' },
+          h('button', { class: 'btn small primary-s', type: 'submit' }, 'Sign in'),
+          h('button', { class: 'btn small', type: 'button', onclick: function () { go('up'); } }, 'Create account'))),
+      msg,
+      h('p', { class: 'msg' }, 'Your data is stored so that only you can read it. Passwords are never stored by Tallyleaf. Nobody can see your entries without your sign-in.'));
+  }
+  window.addEventListener('online', function () { if (auth && auth.dirty) pushNow(); });
 
   /* ---------- small UI helpers ---------- */
   function toast(msg, label, fn) {
@@ -1906,7 +2058,7 @@
       h('section', { class: 'card' }, h('div', { class: 'rows' },
         linkRow('Free and Premium', 'What is included', '#plans'),
         linkRow('What is coming', 'Accounts, AI assistant, banks and more', null, roadmapSheet),
-        linkRow('Settings', 'Backup, share and erase your data', '#settings'))),
+        linkRow('Settings and account', auth ? 'Signed in. Backup, currency, erase' : 'Sign in, back up, share and erase your data', '#settings'))),
       h('p', { class: 'msg tag' }, 'Your Money. Your Future. One Platform.'));
   }
 
@@ -1945,7 +2097,7 @@
       } catch (e) { msg.textContent = 'That text is not a Tallyleaf backup.'; }
     }
 
-    return h('div', { class: 'page' }, backLink(),
+    return h('div', { class: 'page' }, backLink(), accountCard(),
       h('section', { class: 'card' },
         h('h3', null, 'Currency'),
         h('div', { class: 'field' },
@@ -2368,6 +2520,7 @@
   readRoute();
   render();
   cleanOrphans();
+  if (auth && cloudOn()) syncCheck(false);
 })();
 </script>
 
