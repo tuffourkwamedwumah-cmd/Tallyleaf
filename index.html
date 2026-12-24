@@ -305,6 +305,13 @@
   .hl { font-family: var(--font-display); font-size: 24px; font-weight: 700; margin: 2px 0 6px; }
   .tip { margin: 6px 0 0; font-size: 13px; color: var(--ink); background: var(--field); border-radius: 8px; padding: 8px 10px; }
   .plain { font-family: var(--font-display); font-weight: 500; font-size: 16px; margin: 0; }
+  .ai-log { display: flex; flex-direction: column; gap: 8px; max-height: 50vh; overflow-y: auto; }
+  .ai-m { max-width: 88%; padding: 10px 14px; border-radius: 16px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 15px; }
+  .ai-m.user { align-self: flex-end; background: var(--grad); color: var(--on-brand); border-bottom-right-radius: 4px; }
+  .ai-m.assistant { align-self: flex-start; background: var(--field); border-bottom-left-radius: 4px; }
+  .ai-form { display: flex; gap: 8px; }
+  .ai-form input { flex: 1; min-width: 0; }
+  .loader.inline { position: static; display: inline-flex; padding: 4px 0; }
   .est { display: flex; flex-direction: column; gap: 6px; }
   .est-r { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
   .nwcard { display: block; text-decoration: none; color: var(--ink); }
@@ -487,11 +494,11 @@
   var ASSET_CLASSES = ['US stock', 'Ghana stock', 'ETF', 'REIT', 'Mutual fund', 'Crypto', 'Real estate', 'Gold', 'Bond', 'Other'];
   var ASSET_KINDS = ['Cash and bank', 'Mobile money', 'Property', 'Vehicle', 'Business', 'Other'];
   var LIAB_KINDS = ['Loan', 'Credit card', 'Mortgage', 'Owed to someone', 'Other'];
-  var ROUTES = ['home', 'activity', 'plan', 'budgets', 'goals', 'bills', 'insights', 'reports', 'health', 'invest', 'currency', 'plans', 'more', 'settings', 'networth'];
+  var ROUTES = ['home', 'activity', 'plan', 'budgets', 'goals', 'bills', 'insights', 'reports', 'health', 'invest', 'currency', 'plans', 'more', 'settings', 'networth', 'ai'];
   var TITLES = { home: 'Tallyleaf', activity: 'Activity', plan: 'Plan', budgets: 'Plan', goals: 'Plan', bills: 'Plan', insights: 'Insights',
-    reports: 'Reports', health: 'Financial health', invest: 'Investments', currency: 'Currency', plans: 'Plans', more: 'More', settings: 'Settings', networth: 'Net worth' };
+    reports: 'Reports', health: 'Financial health', invest: 'Investments', currency: 'Currency', plans: 'Plans', more: 'More', settings: 'Settings', networth: 'Net worth', ai: 'Tally AI' };
   var TAB_OF = { home: 'home', activity: 'activity', plan: 'plan', budgets: 'plan', goals: 'plan', bills: 'plan' };
-  var BACK = { networth: 1, insights: 1, reports: 1, health: 1, invest: 1, currency: 1, plans: 1, settings: 1 };
+  var BACK = { ai: 1, networth: 1, insights: 1, reports: 1, health: 1, invest: 1, currency: 1, plans: 1, settings: 1 };
   var SMART = {
     out: [
       ['Food', 'market food rice waakye kenkey banku fufu lunch dinner breakfast restaurant chicken fish bread tomato onion grocer supermarket meal snack drink water sachet'],
@@ -1231,6 +1238,73 @@
       h('p', { class: 'msg' }, 'Your data is stored so that only you can read it. Passwords are never stored by Tallyleaf. Nobody can see your entries without your sign-in.'));
   }
   window.addEventListener('online', function () { if (auth && auth.dirty) pushNow(); });
+
+  /* ---------- Tally AI ---------- */
+  /* The address of the private Tallyleaf API server. It holds the AI key, so no key is ever in this page. */
+  var API_URL = 'https://tallyleaf-api-c6hl.onrender.com';
+  var aiMsgs = [], aiBusy = false;
+  var AI_STARTERS = ['Where did my money go this month?', 'How can I save more?', 'Explain my financial health score', 'Am I on track with my goals?'];
+  function aiSummary() {
+    var cur = thisMonth(), t = totals(cur), hs = healthScore(), w = netWorth(), lim = limits();
+    var months = [addMonths(cur, -2), addMonths(cur, -1), cur].map(function (k) { var x = totals(k); return { month: k, received: x.inc, spent: x.out }; });
+    var cats = Object.keys(t.by).map(function (c) { return { category: c, spent: t.by[c] }; }).sort(function (a, b) { return b.spent - a.spent; }).slice(0, 8);
+    var inv = portfolio(false), byCls = {};
+    Object.keys(inv.byCls).forEach(function (k) { byCls[k] = round2(inv.byCls[k]); });
+    return {
+      currency: state.cur, today: today(), thisMonth: { received: t.inc, spent: t.out, topCategories: cats }, last3Months: months,
+      budgets: Object.keys(lim).map(function (c) { return { category: c, limit: lim[c], spentThisMonth: round2(t.by[c] || 0) }; }),
+      goals: goals().slice(0, 8).map(function (g) { return { name: g.name, type: g.type, target: g.target, saved: g.saved, deadline: g.deadline || null }; }),
+      bills: bills().filter(function (b) { return !b.done; }).slice(0, 8).map(function (b) { return { name: b.name, amount: b.amt, due: b.due, repeats: b.rep }; }),
+      netWorth: { total: w.total, owned: w.assets, owed: w.debts, recordedBalance: w.cash, investments: w.inv, goalsSaved: w.goals, otherAssets: w.manual },
+      investmentsByType: byCls, investmentGainSinceBuying: inv.gain,
+      healthScore: hs && hs.score != null ? { score: hs.score, label: hs.label, parts: hs.parts.map(function (p) { return { name: p.name, points: p.pts == null ? null : Math.round(p.pts), outOf: p.max, note: p.note }; }) } : null,
+      examples: state.ex ? 'These are example numbers, not the person\u2019s own.' : undefined
+    };
+  }
+  function aiPage() {
+    var log = h('div', { class: 'ai-log', role: 'log', 'aria-live': 'polite' });
+    var err = h('p', { class: 'err', role: 'alert' });
+    var input = h('input', { id: 'ai-q', maxlength: '500', autocomplete: 'off', placeholder: 'Ask about your money', 'aria-label': 'Your question' });
+    var btn = h('button', { class: 'btn small primary-s', type: 'submit' }, 'Ask');
+    function draw() {
+      log.replaceChildren();
+      aiMsgs.forEach(function (m) { log.append(h('div', { class: 'ai-m ' + m.role }, m.content)); });
+      if (aiBusy) log.append(h('div', { class: 'ai-m assistant' }, h('span', { class: 'loader inline' }, h('i'), h('i'), h('i'))));
+      btn.disabled = aiBusy; input.disabled = aiBusy;
+      log.scrollTop = log.scrollHeight;
+    }
+    function ask(q) {
+      q = String(q || '').trim().slice(0, 500);
+      if (!q || aiBusy) return;
+      err.textContent = '';
+      aiMsgs.push({ role: 'user', content: q }); aiBusy = true; input.value = ''; draw();
+      token().then(function (t) {
+        return fetch(API_URL + '/ai', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + t },
+          body: JSON.stringify({ messages: aiMsgs.slice(-10), summary: aiSummary() }) });
+      }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) throw new Error(j.message || 'Tally AI could not answer. Try again.'); return j; }); })
+        .then(function (j) { aiMsgs.push({ role: 'assistant', content: j.reply }); }, function (e) {
+          aiMsgs.pop(); err.textContent = (e && e.message && e.message !== 'Failed to fetch') ? e.message : 'Could not reach Tally AI. The first question after a quiet spell can take about a minute. Try again.'; input.value = q;
+        }).then(function () { aiBusy = false; draw(); });
+    }
+    if (!API_URL) {
+      return h('div', { class: 'page' }, backLink(), h('section', { class: 'card stack' }, h('h3', null, 'Tally AI'),
+        h('p', null, 'Tally AI is not switched on yet. When it is, you can ask questions about your own spending, goals and net worth.')));
+    }
+    if (!auth || !cloudOn()) {
+      return h('div', { class: 'page' }, backLink(), h('section', { class: 'card stack' }, h('h3', null, 'Tally AI'),
+        h('p', null, 'Sign in to your account to use Tally AI. This keeps the free service fair for everyone.'),
+        h('a', { class: 'btn primary', href: '#settings' }, 'Go to sign in')));
+    }
+    draw();
+    return h('div', { class: 'page' }, backLink(), exBanner(),
+      h('section', { class: 'card stack' }, h('h3', null, 'Tally AI'),
+        h('p', null, 'Ask about your spending, budgets, goals and net worth. Answers use the numbers you have recorded.'),
+        h('p', { class: 'msg' }, 'To answer, a summary of your numbers (totals, categories, goals, bills, net worth) is sent to an AI service. Notes, receipts and your email are not sent. Tally AI teaches and explains. It is not a financial adviser, and it does not know live market prices.'),
+        h('div', { class: 'chips' }, AI_STARTERS.map(function (q) { return h('button', { class: 'chip', type: 'button', onclick: function () { ask(q); } }, q); })),
+        log, err,
+        h('form', { class: 'ai-form', novalidate: true, onsubmit: function (ev) { ev.preventDefault(); ask(input.value); } }, input, btn),
+        aiMsgs.length ? h('button', { class: 'btn small', type: 'button', onclick: function () { aiMsgs = []; render(); } }, 'Clear chat') : null));
+  }
 
   /* ---------- small UI helpers ---------- */
   function toast(msg, label, fn) {
@@ -2051,6 +2125,7 @@
       h('section', { class: 'card' }, h('div', { class: 'rows' },
         linkRow('Reports', 'Daily, weekly, monthly and yearly, copy or download', '#reports'),
         linkRow('Insights', 'Six month chart and where your money went', '#insights'),
+        linkRow('Tally AI', 'Ask questions about your own money', '#ai'),
         linkRow('Net worth', 'What you own minus what you owe, over time', '#networth'),
         linkRow('Financial health', 'Your score out of 100 and how to improve it', '#health'),
         linkRow('Investments', 'Learn the basics and track what you own', '#invest'),
@@ -2490,7 +2565,7 @@
   function render() {
     var builders = {
       home: homePage, activity: activityPage, insights: insightsPage, reports: reportsPage, health: healthPage,
-      invest: investPage, networth: networthPage, currency: currencyPage, plans: plansPage, more: morePage, settings: settingsPage,
+      invest: investPage, ai: aiPage, networth: networthPage, currency: currencyPage, plans: plansPage, more: morePage, settings: settingsPage,
       plan: function () { return planPage('budgets'); }, budgets: function () { return planPage('budgets'); },
       goals: function () { return planPage('goals'); }, bills: function () { return planPage('bills'); }
     };
