@@ -308,7 +308,11 @@
   .ai-log { display: flex; flex-direction: column; gap: 8px; max-height: 50vh; overflow-y: auto; }
   .ai-m { max-width: 88%; padding: 10px 14px; border-radius: 16px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 15px; }
   .ai-m.user { align-self: flex-end; background: var(--grad); color: var(--on-brand); border-bottom-right-radius: 4px; }
-  .ai-m.assistant { align-self: flex-start; background: var(--field); border-bottom-left-radius: 4px; }
+  .ai-m.assistant { align-self: flex-start; background: var(--field); border-bottom-left-radius: 4px; white-space: normal; }
+  .ai-m p { margin: 0 0 8px; } .ai-m p:last-child, .ai-m ul:last-child, .ai-m ol:last-child { margin-bottom: 0; }
+  .ai-m ul, .ai-m ol { margin: 0 0 8px; padding-left: 20px; } .ai-m li { margin: 3px 0; }
+  .ai-m h4 { margin: 4px 0 6px; font-size: 15px; } .ai-m code { font-size: 13px; background: rgba(0,0,0,.07); padding: 1px 5px; border-radius: 6px; }
+  .ai-tw { overflow-x: auto; margin: 0 0 8px; } .ai-m table { border-collapse: collapse; font-size: 13px; } .ai-m th, .ai-m td { border: 1px solid rgba(0,0,0,.15); padding: 5px 8px; text-align: left; vertical-align: top; } .ai-m th { background: rgba(0,0,0,.05); }
   .ai-form { display: flex; gap: 8px; }
   .ai-form input { flex: 1; min-width: 0; }
   .loader.inline { position: static; display: inline-flex; padding: 4px 0; }
@@ -1261,6 +1265,48 @@
       examples: state.ex ? 'These are example numbers, not the person\u2019s own.' : undefined
     };
   }
+  /* Safe Markdown for Tally AI answers (text nodes only, no HTML from the AI is ever inserted) */
+  function aiInline(text) {
+    var frag = document.createDocumentFragment(), re = /(\*\*[^*\n]+\*\*|`[^`\n]+`|\*[^*\n]+\*|_[^_\n]+_)/g, last = 0, m;
+    while ((m = re.exec(text))) {
+      if (m.index > last) frag.append(text.slice(last, m.index));
+      var t = m[0], el;
+      if (t.indexOf('**') === 0) { el = document.createElement('strong'); el.textContent = t.slice(2, -2); }
+      else if (t.charAt(0) === '`') { el = document.createElement('code'); el.textContent = t.slice(1, -1); }
+      else { el = document.createElement('em'); el.textContent = t.slice(1, -1); }
+      frag.append(el); last = m.index + t.length;
+    }
+    if (last < text.length) frag.append(text.slice(last));
+    return frag;
+  }
+  function aiMarkdown(src) {
+    var out = document.createDocumentFragment(), lines = String(src || '').replace(/\r/g, '').split('\n'), i = 0;
+    function isRow(l) { return /^\s*\|.*\|\s*$/.test(l); }
+    while (i < lines.length) {
+      var l = lines[i];
+      if (!l.trim()) { i++; continue; }
+      var hd = /^\s{0,3}(#{1,4})\s+(.*)$/.exec(l);
+      if (hd) { var he = document.createElement('h4'); he.append(aiInline(hd[2].replace(/\s*#+\s*$/, ''))); out.append(he); i++; continue; }
+      if (isRow(l) && i + 1 < lines.length && /^\s*\|[\s:\-|]+\|\s*$/.test(lines[i + 1])) {
+        var wrap = document.createElement('div'), tb = document.createElement('table'); wrap.className = 'ai-tw';
+        var cells = function (r) { return r.trim().replace(/^\||\|$/g, '').split('|').map(function (c) { return c.trim(); }); };
+        var tr = document.createElement('tr'); cells(l).forEach(function (c) { var th = document.createElement('th'); th.append(aiInline(c)); tr.append(th); }); tb.append(tr);
+        i += 2;
+        while (i < lines.length && isRow(lines[i])) { var r2 = document.createElement('tr'); cells(lines[i]).forEach(function (c) { var td = document.createElement('td'); td.append(aiInline(c)); r2.append(td); }); tb.append(r2); i++; }
+        wrap.append(tb); out.append(wrap); continue;
+      }
+      var ul = /^\s*[-*\u2022]\s+/.test(l), ol = /^\s*\d+[.)]\s+/.test(l);
+      if (ul || ol) {
+        var list = document.createElement(ul ? 'ul' : 'ol'), rx = ul ? /^\s*[-*\u2022]\s+(.*)$/ : /^\s*\d+[.)]\s+(.*)$/;
+        while (i < lines.length && rx.test(lines[i])) { var li = document.createElement('li'); li.append(aiInline(rx.exec(lines[i])[1])); list.append(li); i++; }
+        out.append(list); continue;
+      }
+      var para = [];
+      while (i < lines.length && lines[i].trim() && !/^\s{0,3}#{1,4}\s/.test(lines[i]) && !/^\s*([-*\u2022]|\d+[.)])\s+/.test(lines[i]) && !isRow(lines[i])) { para.push(lines[i]); i++; }
+      var pe = document.createElement('p'); pe.append(aiInline(para.join(' '))); out.append(pe);
+    }
+    return out;
+  }
   function aiPage() {
     var log = h('div', { class: 'ai-log', role: 'log', 'aria-live': 'polite' });
     var err = h('p', { class: 'err', role: 'alert' });
@@ -1268,7 +1314,7 @@
     var btn = h('button', { class: 'btn small primary-s', type: 'submit' }, 'Ask');
     function draw() {
       log.replaceChildren();
-      aiMsgs.forEach(function (m) { log.append(h('div', { class: 'ai-m ' + m.role }, m.content)); });
+      aiMsgs.forEach(function (m) { var d = h('div', { class: 'ai-m ' + m.role }); if (m.role === 'assistant') d.append(aiMarkdown(m.content)); else d.textContent = m.content; log.append(d); });
       if (aiBusy) log.append(h('div', { class: 'ai-m assistant' }, h('span', { class: 'loader inline' }, h('i'), h('i'), h('i'))));
       btn.disabled = aiBusy; input.disabled = aiBusy;
       log.scrollTop = log.scrollHeight;
